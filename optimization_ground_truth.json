@@ -1,0 +1,26 @@
+{
+  "optimization": "pipeline_insertion",
+  "design": "deep_chain",
+  "problem": "Excessive combinational logic depth causes a timing violation.",
+  "baseline": {
+    "area": 4076.4096,
+    "critical_path_ns": 12.344,
+    "wns_ns": -2.462,
+    "tns_ns": -9.68,
+    "timing_met": false
+  },
+  "recommendation": "Insert pipeline registers to divide the combinational datapath.",
+  "optimized": {
+    "area": 5391.4208,
+    "critical_path_ns": 6.009,
+    "wns_ns": 3.869,
+    "tns_ns": 0.0,
+    "timing_met": true
+  },
+  "tradeoff": {
+    "area_change_percent": 32.26,
+    "critical_path_reduction_percent": 51.3,
+    "additional_latency": true
+  },
+  "expected_effect": "Improved timing at the cost of additional sequential area and cycle latency."
+}

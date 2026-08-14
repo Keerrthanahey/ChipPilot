@@ -1,0 +1,47 @@
+OpenSTA 2.7.0 9c9b5659d6 Copyright (c) 2025, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details. 
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
+Startpoint: _0931_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _0945_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+     Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------
+            0.000    0.000    0.000   clock clk (rise edge)
+                     0.000    0.000   clock network delay (ideal)
+            0.000    0.000    0.000 ^ _0931_/CLK (sky130_fd_sc_hd__dfxtp_1)
+   0.529    4.869    3.673    3.673 ^ _0931_/Q (sky130_fd_sc_hd__dfxtp_1)
+            4.869    0.000    3.673 ^ _0462_/A (sky130_fd_sc_hd__clkinv_1)
+   0.030    1.157    1.422    5.095 v _0462_/Y (sky130_fd_sc_hd__clkinv_1)
+            1.157    0.000    5.095 v _0619_/A1 (sky130_fd_sc_hd__o21ai_0)
+   0.002    0.431    0.433    5.528 ^ _0619_/Y (sky130_fd_sc_hd__o21ai_0)
+            0.431    0.000    5.528 ^ _0620_/B2 (sky130_fd_sc_hd__o221ai_1)
+   0.002    0.545    0.157    5.685 v _0620_/Y (sky130_fd_sc_hd__o221ai_1)
+            0.545    0.000    5.685 v _0623_/A3 (sky130_fd_sc_hd__a31oi_1)
+   0.002    0.199    0.313    5.998 ^ _0623_/Y (sky130_fd_sc_hd__a31oi_1)
+            0.199    0.000    5.998 ^ _0624_/C (sky130_fd_sc_hd__nor3_1)
+   0.002    0.048    0.059    6.057 v _0624_/Y (sky130_fd_sc_hd__nor3_1)
+            0.048    0.000    6.057 v _0945_/D (sky130_fd_sc_hd__dfxtp_1)
+                              6.057   data arrival time
+
+            0.000   10.000   10.000   clock clk (rise edge)
+                     0.000   10.000   clock network delay (ideal)
+                     0.000   10.000   clock reconvergence pessimism
+                             10.000 ^ _0945_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                    -0.122    9.878   library setup time
+                              9.878   data required time
+---------------------------------------------------------------------------
+                              9.878   data required time
+                             -6.057   data arrival time
+---------------------------------------------------------------------------
+                              3.821   slack (MET)
+
+
+wns max 0.00
+tns max 0.00
+[?2004h% [7mexit[27m[C[Cexit
+[?2004l

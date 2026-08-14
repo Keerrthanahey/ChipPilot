@@ -1,0 +1,734 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2025  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.60 (git sha1 5bafeb77d, g++ 11.4.0-1ubuntu1~22.04.3 -fPIC -O3)
+
+-- Running command `read_verilog rtl/fifo.v; hierarchy -top fifo; proc; opt; memory; opt; techmap; opt; dfflibmap -liberty /home/soumyadeep25/Work/vlsi/tools/OpenROAD-flow-scripts/tools/OpenROAD/test/sky130hd/sky130_fd_sc_hd__tt_025C_1v80.lib; abc -liberty /home/soumyadeep25/Work/vlsi/tools/OpenROAD-flow-scripts/tools/OpenROAD/test/sky130hd/sky130_fd_sc_hd__tt_025C_1v80.lib; clean; stat -liberty /home/soumyadeep25/Work/vlsi/tools/OpenROAD-flow-scripts/tools/OpenROAD/test/sky130hd/sky130_fd_sc_hd__tt_025C_1v80.lib; write_verilog -noattr reports/fifo_netlist.v' --
+
+1. Executing Verilog-2005 frontend: rtl/fifo.v
+Parsing Verilog input from `rtl/fifo.v' to AST representation.
+verilog frontend filename rtl/fifo.v
+Generating RTLIL representation for module `\fifo'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \fifo
+
+2.2. Analyzing design hierarchy..
+Top module:  \fifo
+Removed 0 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $proc$rtl/fifo.v:20$5 in module fifo.
+Removed a total of 0 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 6 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~2 debug messages>
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\fifo.$proc$rtl/fifo.v:20$5'.
+     1/16: $2$memwr$\mem$rtl/fifo.v:30$1_EN[31:0]$24
+     2/16: $2$memwr$\mem$rtl/fifo.v:30$1_DATA[31:0]$23
+     3/16: $2$memwr$\mem$rtl/fifo.v:30$1_ADDR[3:0]$22
+     4/16: $2$memwr$\mem$rtl/fifo.v:42$2_EN[31:0]$27
+     5/16: $2$memwr$\mem$rtl/fifo.v:42$2_DATA[31:0]$26
+     6/16: $2$memwr$\mem$rtl/fifo.v:42$2_ADDR[3:0]$25
+     7/16: $1$memwr$\mem$rtl/fifo.v:42$2_EN[31:0]$17
+     8/16: $1$memwr$\mem$rtl/fifo.v:42$2_DATA[31:0]$16
+     9/16: $1$memwr$\mem$rtl/fifo.v:42$2_ADDR[3:0]$15
+    10/16: $1$memwr$\mem$rtl/fifo.v:30$1_EN[31:0]$14
+    11/16: $1$memwr$\mem$rtl/fifo.v:30$1_DATA[31:0]$13
+    12/16: $1$memwr$\mem$rtl/fifo.v:30$1_ADDR[3:0]$12
+    13/16: $0\count[4:0]
+    14/16: $0\rd_ptr[3:0]
+    15/16: $0\wr_ptr[3:0]
+    16/16: $0\rdata[31:0]
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\fifo.\rdata' using process `\fifo.$proc$rtl/fifo.v:20$5'.
+  created $dff cell `$procdff$125' with positive edge clock.
+Creating register for signal `\fifo.\wr_ptr' using process `\fifo.$proc$rtl/fifo.v:20$5'.
+  created $dff cell `$procdff$126' with positive edge clock.
+Creating register for signal `\fifo.\rd_ptr' using process `\fifo.$proc$rtl/fifo.v:20$5'.
+  created $dff cell `$procdff$127' with positive edge clock.
+Creating register for signal `\fifo.\count' using process `\fifo.$proc$rtl/fifo.v:20$5'.
+  created $dff cell `$procdff$128' with positive edge clock.
+Creating register for signal `\fifo.$memwr$\mem$rtl/fifo.v:30$1_ADDR' using process `\fifo.$proc$rtl/fifo.v:20$5'.
+  created $dff cell `$procdff$129' with positive edge clock.
+Creating register for signal `\fifo.$memwr$\mem$rtl/fifo.v:30$1_DATA' using process `\fifo.$proc$rtl/fifo.v:20$5'.
+  created $dff cell `$procdff$130' with positive edge clock.
+Creating register for signal `\fifo.$memwr$\mem$rtl/fifo.v:30$1_EN' using process `\fifo.$proc$rtl/fifo.v:20$5'.
+  created $dff cell `$procdff$131' with positive edge clock.
+Creating register for signal `\fifo.$memwr$\mem$rtl/fifo.v:42$2_ADDR' using process `\fifo.$proc$rtl/fifo.v:20$5'.
+  created $dff cell `$procdff$132' with positive edge clock.
+Creating register for signal `\fifo.$memwr$\mem$rtl/fifo.v:42$2_DATA' using process `\fifo.$proc$rtl/fifo.v:20$5'.
+  created $dff cell `$procdff$133' with positive edge clock.
+Creating register for signal `\fifo.$memwr$\mem$rtl/fifo.v:42$2_EN' using process `\fifo.$proc$rtl/fifo.v:20$5'.
+  created $dff cell `$procdff$134' with positive edge clock.
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 2 empty switches in `\fifo.$proc$rtl/fifo.v:20$5'.
+Removing empty process `fifo.$proc$rtl/fifo.v:20$5'.
+Cleaned up 2 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo.
+<suppressed ~1 debug messages>
+
+4. Executing OPT pass (performing simple optimizations).
+
+4.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo.
+
+4.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fifo'.
+<suppressed ~42 debug messages>
+Removed a total of 14 cells.
+
+4.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fifo..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$76.
+    dead port 1/2 on $mux $procmux$70.
+    dead port 1/2 on $mux $procmux$64.
+    dead port 1/2 on $mux $procmux$58.
+    dead port 1/2 on $mux $procmux$50.
+    dead port 1/2 on $mux $procmux$42.
+Removed 6 multiplexer ports.
+<suppressed ~36 debug messages>
+
+4.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fifo.
+    New ctrl vector for $pmux cell $procmux$105: $auto$opt_reduce.cc:137:opt_pmux$138
+    New ctrl vector for $pmux cell $procmux$119: $auto$opt_reduce.cc:137:opt_pmux$140
+    Consolidated identical input bits for $mux cell $procmux$61:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$61_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$61_Y [0]
+      New connections: $procmux$61_Y [31:1] = { $procmux$61_Y [0] $procmux$61_Y [0] $procmux$61_Y [0] $procmux$61_Y [0] $procmux$61_Y [0] $procmux$61_Y [0] $procmux$61_Y [0] $procmux$61_Y [0] $procmux$61_Y [0] $procmux$61_Y [0] $procmux$61_Y [0] $procmux$61_Y [0] $procmux$61_Y [0] $procmux$61_Y [0] $procmux$61_Y [0] $procmux$61_Y [0] $procmux$61_Y [0] $procmux$61_Y [0] $procmux$61_Y [0] $procmux$61_Y [0] $procmux$61_Y [0] $procmux$61_Y [0] $procmux$61_Y [0] $procmux$61_Y [0] $procmux$61_Y [0] $procmux$61_Y [0] $procmux$61_Y [0] $procmux$61_Y [0] $procmux$61_Y [0] $procmux$61_Y [0] $procmux$61_Y [0] }
+    New ctrl vector for $pmux cell $procmux$112: $auto$opt_reduce.cc:137:opt_pmux$142
+    Consolidated identical input bits for $mux cell $procmux$39:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$39_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$39_Y [0]
+      New connections: $procmux$39_Y [31:1] = { $procmux$39_Y [0] $procmux$39_Y [0] $procmux$39_Y [0] $procmux$39_Y [0] $procmux$39_Y [0] $procmux$39_Y [0] $procmux$39_Y [0] $procmux$39_Y [0] $procmux$39_Y [0] $procmux$39_Y [0] $procmux$39_Y [0] $procmux$39_Y [0] $procmux$39_Y [0] $procmux$39_Y [0] $procmux$39_Y [0] $procmux$39_Y [0] $procmux$39_Y [0] $procmux$39_Y [0] $procmux$39_Y [0] $procmux$39_Y [0] $procmux$39_Y [0] $procmux$39_Y [0] $procmux$39_Y [0] $procmux$39_Y [0] $procmux$39_Y [0] $procmux$39_Y [0] $procmux$39_Y [0] $procmux$39_Y [0] $procmux$39_Y [0] $procmux$39_Y [0] $procmux$39_Y [0] }
+  Optimizing cells in module \fifo.
+    Consolidated identical input bits for $mux cell $procmux$88:
+      Old ports: A=$2$memwr$\mem$rtl/fifo.v:30$1_EN[31:0]$24, B=0, Y=$procmux$88_Y
+      New ports: A=$procmux$39_Y [0], B=1'0, Y=$procmux$88_Y [0]
+      New connections: $procmux$88_Y [31:1] = { $procmux$88_Y [0] $procmux$88_Y [0] $procmux$88_Y [0] $procmux$88_Y [0] $procmux$88_Y [0] $procmux$88_Y [0] $procmux$88_Y [0] $procmux$88_Y [0] $procmux$88_Y [0] $procmux$88_Y [0] $procmux$88_Y [0] $procmux$88_Y [0] $procmux$88_Y [0] $procmux$88_Y [0] $procmux$88_Y [0] $procmux$88_Y [0] $procmux$88_Y [0] $procmux$88_Y [0] $procmux$88_Y [0] $procmux$88_Y [0] $procmux$88_Y [0] $procmux$88_Y [0] $procmux$88_Y [0] $procmux$88_Y [0] $procmux$88_Y [0] $procmux$88_Y [0] $procmux$88_Y [0] $procmux$88_Y [0] $procmux$88_Y [0] $procmux$88_Y [0] $procmux$88_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$79:
+      Old ports: A=$2$memwr$\mem$rtl/fifo.v:42$2_EN[31:0]$27, B=0, Y=$procmux$79_Y
+      New ports: A=$procmux$61_Y [0], B=1'0, Y=$procmux$79_Y [0]
+      New connections: $procmux$79_Y [31:1] = { $procmux$79_Y [0] $procmux$79_Y [0] $procmux$79_Y [0] $procmux$79_Y [0] $procmux$79_Y [0] $procmux$79_Y [0] $procmux$79_Y [0] $procmux$79_Y [0] $procmux$79_Y [0] $procmux$79_Y [0] $procmux$79_Y [0] $procmux$79_Y [0] $procmux$79_Y [0] $procmux$79_Y [0] $procmux$79_Y [0] $procmux$79_Y [0] $procmux$79_Y [0] $procmux$79_Y [0] $procmux$79_Y [0] $procmux$79_Y [0] $procmux$79_Y [0] $procmux$79_Y [0] $procmux$79_Y [0] $procmux$79_Y [0] $procmux$79_Y [0] $procmux$79_Y [0] $procmux$79_Y [0] $procmux$79_Y [0] $procmux$79_Y [0] $procmux$79_Y [0] $procmux$79_Y [0] }
+  Optimizing cells in module \fifo.
+Performed a total of 7 changes.
+
+4.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fifo'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+4.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$125 ($dff) from module fifo (D = $procmux$119_Y, Q = \rdata, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$143 ($sdff) from module fifo (D = $memrd$\mem$rtl/fifo.v:44$34_DATA, Q = \rdata).
+Adding SRST signal on $procdff$126 ($dff) from module fifo (D = $procmux$112_Y, Q = \wr_ptr, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$145 ($sdff) from module fifo (D = $add$rtl/fifo.v:43$33_Y, Q = \wr_ptr).
+Adding SRST signal on $procdff$127 ($dff) from module fifo (D = $procmux$105_Y, Q = \rd_ptr, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$147 ($sdff) from module fifo (D = $add$rtl/fifo.v:45$35_Y, Q = \rd_ptr).
+Adding SRST signal on $procdff$128 ($dff) from module fifo (D = $procmux$98_Y, Q = \count, rval = 5'00000).
+Adding EN signal on $auto$ff.cc:337:slice$149 ($sdff) from module fifo (D = $procmux$98_Y, Q = \count).
+
+4.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fifo..
+Removed 13 unused cells and 74 unused wires.
+<suppressed ~14 debug messages>
+
+4.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo.
+<suppressed ~1 debug messages>
+
+4.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fifo..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~20 debug messages>
+
+4.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fifo.
+Performed a total of 0 changes.
+
+4.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fifo'.
+Removed a total of 0 cells.
+
+4.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fifo..
+
+4.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo.
+
+4.16. Finished fast OPT passes. (There is nothing left to do.)
+
+5. Executing MEMORY pass.
+
+5.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+5.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+5.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+  Analyzing fifo.mem write port 0.
+  Analyzing fifo.mem write port 1.
+
+5.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+5.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `\mem'[0] in module `\fifo': merging output FF to cell.
+    Write port 0: don't care on collision.
+    Write port 1: non-transparent.
+
+5.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fifo..
+Removed 1 unused cells and 33 unused wires.
+<suppressed ~2 debug messages>
+
+5.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+Consolidating write ports of memory fifo.mem by address:
+  Merging ports 0, 1 (address \wr_ptr).
+
+5.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+5.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fifo..
+Removed 4 unused cells and 4 unused wires.
+<suppressed ~5 debug messages>
+
+5.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+5.11. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory \mem in module \fifo:
+  created 16 $dff cells and 0 static cells of width 32.
+Extracted data FF from read port 0 of fifo.mem: $\mem$rdreg[0]
+  read interface: 1 $dff and 15 $mux cells.
+  write interface: 16 write mux blocks.
+
+6. Executing OPT pass (performing simple optimizations).
+
+6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo.
+<suppressed ~8 debug messages>
+
+6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fifo'.
+Removed a total of 0 cells.
+
+6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fifo..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~142 debug messages>
+
+6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fifo.
+Performed a total of 0 changes.
+
+6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fifo'.
+Removed a total of 0 cells.
+
+6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fifo..
+Removed 0 unused cells and 36 unused wires.
+<suppressed ~1 debug messages>
+
+6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo.
+
+6.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fifo..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~142 debug messages>
+
+6.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fifo.
+Performed a total of 0 changes.
+
+6.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fifo'.
+Removed a total of 0 cells.
+
+6.13. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $memory\mem[9]$208 ($dff) from module fifo (D = $auto$rtlil.cc:3469:Mux$187, Q = \mem[9]).
+Adding EN signal on $memory\mem[8]$206 ($dff) from module fifo (D = $auto$rtlil.cc:3469:Mux$187, Q = \mem[8]).
+Adding EN signal on $memory\mem[7]$204 ($dff) from module fifo (D = $auto$rtlil.cc:3469:Mux$187, Q = \mem[7]).
+Adding EN signal on $memory\mem[6]$202 ($dff) from module fifo (D = $auto$rtlil.cc:3469:Mux$187, Q = \mem[6]).
+Adding EN signal on $memory\mem[5]$200 ($dff) from module fifo (D = $auto$rtlil.cc:3469:Mux$187, Q = \mem[5]).
+Adding EN signal on $memory\mem[4]$198 ($dff) from module fifo (D = $auto$rtlil.cc:3469:Mux$187, Q = \mem[4]).
+Adding EN signal on $memory\mem[3]$196 ($dff) from module fifo (D = $auto$rtlil.cc:3469:Mux$187, Q = \mem[3]).
+Adding EN signal on $memory\mem[2]$194 ($dff) from module fifo (D = $auto$rtlil.cc:3469:Mux$187, Q = \mem[2]).
+Adding EN signal on $memory\mem[1]$192 ($dff) from module fifo (D = $auto$rtlil.cc:3469:Mux$187, Q = \mem[1]).
+Adding EN signal on $memory\mem[15]$220 ($dff) from module fifo (D = $auto$rtlil.cc:3469:Mux$187, Q = \mem[15]).
+Adding EN signal on $memory\mem[14]$218 ($dff) from module fifo (D = $auto$rtlil.cc:3469:Mux$187, Q = \mem[14]).
+Adding EN signal on $memory\mem[13]$216 ($dff) from module fifo (D = $auto$rtlil.cc:3469:Mux$187, Q = \mem[13]).
+Adding EN signal on $memory\mem[12]$214 ($dff) from module fifo (D = $auto$rtlil.cc:3469:Mux$187, Q = \mem[12]).
+Adding EN signal on $memory\mem[11]$212 ($dff) from module fifo (D = $auto$rtlil.cc:3469:Mux$187, Q = \mem[11]).
+Adding EN signal on $memory\mem[10]$210 ($dff) from module fifo (D = $auto$rtlil.cc:3469:Mux$187, Q = \mem[10]).
+Adding EN signal on $memory\mem[0]$190 ($dff) from module fifo (D = $auto$rtlil.cc:3469:Mux$187, Q = \mem[0]).
+
+6.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fifo..
+Removed 16 unused cells and 16 unused wires.
+<suppressed ~17 debug messages>
+
+6.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo.
+
+6.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fifo..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~30 debug messages>
+
+6.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fifo.
+Performed a total of 0 changes.
+
+6.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fifo'.
+Removed a total of 0 cells.
+
+6.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fifo..
+
+6.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo.
+
+6.23. Finished fast OPT passes. (There is nothing left to do.)
+
+7. Executing TECHMAP pass (map to technology primitives).
+
+7.1. Executing Verilog-2005 frontend: /home/soumyadeep25/Work/vlsi/tools/OpenROAD-flow-scripts/tools/install/yosys/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/home/soumyadeep25/Work/vlsi/tools/OpenROAD-flow-scripts/tools/install/yosys/bin/../share/yosys/techmap.v' to AST representation.
+verilog frontend filename /home/soumyadeep25/Work/vlsi/tools/OpenROAD-flow-scripts/tools/install/yosys/bin/../share/yosys/techmap.v
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `\$connect'.
+Generating RTLIL representation for module `\$input_port'.
+Successfully finished Verilog frontend.
+
+7.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $dffe.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $sdffe.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $logic_and.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=5:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=5:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=5:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=5:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=5:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=5:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=5:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=5:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=5:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=5:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=5:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=5:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=4:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=4:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=4:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=4:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=4:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=4:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $paramod$70d30c21ff772b34d0d1da2801fbd781dc3c70e4\_90_pmux for cells of type $pmux.
+Using template $paramod$672a140277c71df8314410f22acc08d55222c3c7\_90_alu for cells of type $alu.
+Using template $paramod$dc04b7d98e503a7bab16fce2df70e6e2c5ca34d6\_90_alu for cells of type $alu.
+Using template $paramod$32a7b7b86c07519b7537abc18e96f0331f97914d\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000101 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000101 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000100 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~648 debug messages>
+
+8. Executing OPT pass (performing simple optimizations).
+
+8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo.
+<suppressed ~224 debug messages>
+
+8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fifo'.
+<suppressed ~72 debug messages>
+Removed a total of 24 cells.
+
+8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fifo..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fifo.
+Performed a total of 0 changes.
+
+8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fifo'.
+Removed a total of 0 cells.
+
+8.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fifo..
+Removed 8 unused cells and 249 unused wires.
+<suppressed ~9 debug messages>
+
+8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo.
+
+8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fifo..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fifo.
+Performed a total of 0 changes.
+
+8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fifo'.
+Removed a total of 0 cells.
+
+8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fifo..
+
+8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo.
+
+8.16. Finished fast OPT passes. (There is nothing left to do.)
+
+9. Executing DFFLIBMAP pass (mapping DFF cells to sequential cells from liberty file).
+  cell sky130_fd_sc_hd__dfxtp_1 (noninv, pins=3, area=20.02) is a direct match for cell type $_DFF_P_.
+  cell sky130_fd_sc_hd__dfrtn_1 (noninv, pins=4, area=25.02) is a direct match for cell type $_DFF_NN0_.
+  cell sky130_fd_sc_hd__dfrtp_1 (noninv, pins=4, area=25.02) is a direct match for cell type $_DFF_PN0_.
+  cell sky130_fd_sc_hd__dfstp_2 (noninv, pins=4, area=26.28) is a direct match for cell type $_DFF_PN1_.
+  cell sky130_fd_sc_hd__edfxtp_1 (noninv, pins=4, area=30.03) is a direct match for cell type $_DFFE_PP_.
+  cell sky130_fd_sc_hd__dfbbn_1 (noninv, pins=6, area=32.53) is a direct match for cell type $_DFFSR_NNN_.
+  cell sky130_fd_sc_hd__dfbbp_1 (noninv, pins=6, area=32.53) is a direct match for cell type $_DFFSR_PNN_.
+  final dff cell mappings:
+    unmapped dff cell: $_DFF_N_
+    \sky130_fd_sc_hd__dfxtp_1 _DFF_P_ (.CLK( C), .D( D), .Q( Q));
+    \sky130_fd_sc_hd__dfrtn_1 _DFF_NN0_ (.CLK_N( C), .D( D), .Q( Q), .RESET_B( R));
+    unmapped dff cell: $_DFF_NN1_
+    unmapped dff cell: $_DFF_NP0_
+    unmapped dff cell: $_DFF_NP1_
+    \sky130_fd_sc_hd__dfrtp_1 _DFF_PN0_ (.CLK( C), .D( D), .Q( Q), .RESET_B( R));
+    \sky130_fd_sc_hd__dfstp_2 _DFF_PN1_ (.CLK( C), .D( D), .Q( Q), .SET_B( R));
+    unmapped dff cell: $_DFF_PP0_
+    unmapped dff cell: $_DFF_PP1_
+    unmapped dff cell: $_DFFE_NN_
+    unmapped dff cell: $_DFFE_NP_
+    unmapped dff cell: $_DFFE_PN_
+    \sky130_fd_sc_hd__edfxtp_1 _DFFE_PP_ (.CLK( C), .D( D), .DE( E), .Q( Q));
+    \sky130_fd_sc_hd__dfbbn_1 _DFFSR_NNN_ (.CLK_N( C), .D( D), .Q( Q), .Q_N(~Q), .RESET_B( R), .SET_B( S));
+    unmapped dff cell: $_DFFSR_NNP_
+    unmapped dff cell: $_DFFSR_NPN_
+    unmapped dff cell: $_DFFSR_NPP_
+    \sky130_fd_sc_hd__dfbbp_1 _DFFSR_PNN_ (.CLK( C), .D( D), .Q( Q), .Q_N(~Q), .RESET_B( R), .SET_B( S));
+    unmapped dff cell: $_DFFSR_PNP_
+    unmapped dff cell: $_DFFSR_PPN_
+    unmapped dff cell: $_DFFSR_PPP_
+
+9.1. Executing DFFLEGALIZE pass (convert FFs to types supported by the target).
+<suppressed ~24 debug messages>
+Mapping DFF cells in module `\fifo':
+  mapped 512 $_DFFE_PP_ cells to \sky130_fd_sc_hd__edfxtp_1 cells.
+  mapped 45 $_DFF_P_ cells to \sky130_fd_sc_hd__dfxtp_1 cells.
+
+10. Executing ABC pass (technology mapping using ABC).
+
+10.1. Extracting gate netlist of module `\fifo' to `<abc-temp-dir>/input.blif'..
+Replacing 133 occurrences of constant undef bits with constant zero bits
+
+10.1.1. Executed ABC.
+Extracted 853 gates and 1447 wires to a netlist network with 592 inputs and 95 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: UC Berkeley, ABC 1.01 (compiled Jul  2 2026 19:16:15)
+ABC: abc 01> empty
+ABC: abc 01> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_lib -w /home/soumyadeep25/Work/vlsi/tools/OpenROAD-flow-scripts/tools/OpenROAD/test/sky130hd/sky130_fd_sc_hd__tt_025C_1v80.lib 
+ABC: Parsing finished successfully.  Parsing time =     0.15 sec
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_12" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_3" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_6" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_8" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfbbn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfbbn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfbbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfsbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfsbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfstp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfstp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfstp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxtp_4".
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__diode_2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__dlclkp_1" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__dlclkp_2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__dlclkp_4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrbn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrbn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtn_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxbn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxbn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtn_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_4".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_8".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__edfxbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__edfxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvn_0".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvn_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvn_2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvn_4".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvn_8".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvp_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvp_2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvp_4".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvp_8".
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_bleeder_1" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_decapkapwr_12" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_decapkapwr_3" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_decapkapwr_4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_decapkapwr_6" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_decapkapwr_8" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__lpflow_inputisolatch_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfbbn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfbbn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfbbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrtn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrtp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfsbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfsbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfstp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfstp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfstp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfxbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfxbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfxtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfxtp_4".
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__sdlclkp_1" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__sdlclkp_2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__sdlclkp_4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxtp_4".
+ABC: Library "sky130_fd_sc_hd__tt_025C_1v80" from "/home/soumyadeep25/Work/vlsi/tools/OpenROAD-flow-scripts/tools/OpenROAD/test/sky130hd/sky130_fd_sc_hd__tt_025C_1v80.lib" has 334 cells (94 skipped: 63 seq; 13 tri-state; 18 no func; 0 dont_use; 0 with 2 outputs; 0 with 3+ outputs).  Time =     0.23 sec
+ABC: Memory =   19.81 MB. Time =     0.23 sec
+ABC: Warning: Detected 9 multi-output cells (for example, "sky130_fd_sc_hd__fa_1").
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+
+10.1.2. Re-integrating ABC results.
+ABC RESULTS:   sky130_fd_sc_hd__a21oi_1 cells:       12
+ABC RESULTS:   sky130_fd_sc_hd__a22oi_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a311oi_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a31oi_1 cells:       19
+ABC RESULTS:   sky130_fd_sc_hd__and2_0 cells:       32
+ABC RESULTS:   sky130_fd_sc_hd__and3_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__and4_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__clkinv_1 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__lpflow_inputiso1p_1 cells:       19
+ABC RESULTS:   sky130_fd_sc_hd__mux2i_1 cells:       36
+ABC RESULTS:   sky130_fd_sc_hd__mux4_2 cells:      124
+ABC RESULTS:   sky130_fd_sc_hd__nand2_1 cells:        7
+ABC RESULTS:   sky130_fd_sc_hd__nand2b_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__nand3_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__nor2_1 cells:       87
+ABC RESULTS:   sky130_fd_sc_hd__nor2b_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__nor3_1 cells:       43
+ABC RESULTS:   sky130_fd_sc_hd__nor4_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o21a_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__o21ai_0 cells:       38
+ABC RESULTS:   sky130_fd_sc_hd__o21bai_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__o221ai_1 cells:       18
+ABC RESULTS:   sky130_fd_sc_hd__o31ai_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__or4_1 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__xnor2_1 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__xor2_1 cells:        1
+ABC RESULTS:        internal signals:      760
+ABC RESULTS:           input signals:      592
+ABC RESULTS:          output signals:       95
+Removing temp directory.
+Removing global temp directory.
+Removed 0 unused cells and 784 unused wires.
+
+11. Printing statistics.
+
+=== fifo ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      488        - wires
+     1056        - wire bits
+       27        - public wires
+      595        - public wire bits
+        8        - ports
+       70        - port bits
+     1020  2.1E+04 cells
+       12   60.058   sky130_fd_sc_hd__a21oi_1
+        1    7.507   sky130_fd_sc_hd__a22oi_1
+        1    8.758   sky130_fd_sc_hd__a311oi_1
+       19  118.864   sky130_fd_sc_hd__a31oi_1
+       32  200.192   sky130_fd_sc_hd__and2_0
+        1    6.256   sky130_fd_sc_hd__and3_1
+        2   17.517   sky130_fd_sc_hd__and4_1
+        4   15.014   sky130_fd_sc_hd__clkinv_1
+       45  900.864   sky130_fd_sc_hd__dfxtp_1
+      512 1.54E+04   sky130_fd_sc_hd__edfxtp_1
+       19  118.864   sky130_fd_sc_hd__lpflow_inputiso1p_1
+       36  360.346   sky130_fd_sc_hd__mux2i_1
+      124 2.79E+03   sky130_fd_sc_hd__mux4_2
+        7   26.275   sky130_fd_sc_hd__nand2_1
+        2   12.512   sky130_fd_sc_hd__nand2b_1
+        2    10.01   sky130_fd_sc_hd__nand3_1
+       87  326.563   sky130_fd_sc_hd__nor2_1
+        1    6.256   sky130_fd_sc_hd__nor2b_1
+       43  215.206   sky130_fd_sc_hd__nor3_1
+        1    6.256   sky130_fd_sc_hd__nor4_1
+        2   15.014   sky130_fd_sc_hd__o21a_1
+       38  190.182   sky130_fd_sc_hd__o21ai_0
+        2   15.014   sky130_fd_sc_hd__o21bai_1
+       18  157.651   sky130_fd_sc_hd__o221ai_1
+        1    7.507   sky130_fd_sc_hd__o31ai_1
+        3   22.522   sky130_fd_sc_hd__or4_1
+        4   35.034   sky130_fd_sc_hd__xnor2_1
+        1    8.758   sky130_fd_sc_hd__xor2_1
+
+   Chip area for module '\fifo': 21036.425600
+     of which used for sequential elements: 16275.609600 (77.37%)
+
+12. Executing Verilog backend.
+
+12.1. Executing BMUXMAP pass.
+
+12.2. Executing DEMUXMAP pass.
+Dumping module `\fifo'.
+
+End of script. Logfile hash: f302479a49, CPU: user 0.65s system 0.16s, MEM: 47.98 MB peak
+Yosys 0.60 (git sha1 5bafeb77d, g++ 11.4.0-1ubuntu1~22.04.3 -fPIC -O3)
+Time spent: 51% 1x abc (0 sec), 9% 1x dfflibmap (0 sec), ...

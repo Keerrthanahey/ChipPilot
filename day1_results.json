@@ -1,0 +1,52 @@
+{
+  "technology": "Sky130 HD",
+  "library": "sky130_fd_sc_hd__tt_025C_1v80.lib",
+  "clock_period_ns": 10.0,
+  "designs": [
+    {
+      "name": "alu",
+      "version": "baseline",
+      "area": 5406.4352,
+      "critical_path_ns": 6.226,
+      "wns_ns": 0.0,
+      "tns_ns": 0.0,
+      "timing_met": true
+    },
+    {
+      "name": "fifo",
+      "version": "baseline",
+      "area": 21036.4256,
+      "critical_path_ns": 6.057,
+      "wns_ns": 0.0,
+      "tns_ns": 0.0,
+      "timing_met": true
+    },
+    {
+      "name": "mac",
+      "version": "baseline",
+      "area": 19487.44,
+      "critical_path_ns": 8.84,
+      "wns_ns": 0.0,
+      "tns_ns": 0.0,
+      "timing_met": true
+    },
+    {
+      "name": "deep_chain",
+      "version": "original",
+      "area": 4076.4096,
+      "critical_path_ns": 12.344,
+      "wns_ns": -2.462,
+      "tns_ns": -9.68,
+      "timing_met": false
+    },
+    {
+      "name": "deep_chain",
+      "version": "pipelined",
+      "area": 5391.4208,
+      "critical_path_ns": 6.009,
+      "wns_ns": 3.869,
+      "tns_ns": 0.0,
+      "timing_met": true
+    }
+  ]
+}
