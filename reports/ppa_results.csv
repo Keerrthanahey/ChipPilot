@@ -1,3 +1,5 @@
 design,area,slack
-original,4127.708800,0.847
-pipelined,6620.099200,0.647
+original_datapath,4127.708800,0.847
+pipelined_datapath,6620.099200,0.647
+original_chain,4076.409600,-2.462
+pipelined_chain,5391.420800,3.869
