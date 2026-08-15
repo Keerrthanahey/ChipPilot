@@ -6,7 +6,7 @@
  \----------------------------------------------------------------------------/
  Yosys 0.60 (git sha1 5bafeb77d, g++ 11.4.0-1ubuntu1~22.04.3 -fPIC -O3)
 
--- Running command `read_verilog rtl/mac_original.v; hierarchy -top mac_original; proc; opt; memory; opt; techmap; opt; dfflibmap -liberty /home/soumyadeep25/Work/vlsi/tools/OpenROAD-flow-scripts/tools/OpenROAD/test/sky130hd/sky130_fd_sc_hd__tt_025C_1v80.lib; abc -liberty /home/soumyadeep25/Work/vlsi/tools/OpenROAD-flow-scripts/tools/OpenROAD/test/sky130hd/sky130_fd_sc_hd__tt_025C_1v80.lib; clean; stat -liberty /home/soumyadeep25/Work/vlsi/tools/OpenROAD-flow-scripts/tools/OpenROAD/test/sky130hd/sky130_fd_sc_hd__tt_025C_1v80.lib; write_verilog -noattr reports/mac_original_netlist.v' --
+-- Running command `read_verilog rtl/mac_original.v; hierarchy -top mac_original; proc; opt; memory; opt; techmap; opt; dfflibmap -liberty /home/soumyadeep25/OpenSTA/test/sky130hd/sky130_fd_sc_hd__tt_025C_1v80.lib; abc -liberty /home/soumyadeep25/OpenSTA/test/sky130hd/sky130_fd_sc_hd__tt_025C_1v80.lib; clean; stat -liberty /home/soumyadeep25/OpenSTA/test/sky130hd/sky130_fd_sc_hd__tt_025C_1v80.lib; write_verilog -noattr reports/day2_mac_test.v' --
 
 1. Executing Verilog-2005 frontend: rtl/mac_original.v
 Parsing Verilog input from `rtl/mac_original.v' to AST representation.
@@ -346,8 +346,8 @@ ABC: UC Berkeley, ABC 1.01 (compiled Jul  2 2026 19:16:15)
 ABC: abc 01> empty
 ABC: abc 01> source <abc-temp-dir>/abc.script
 ABC: + read_blif <abc-temp-dir>/input.blif 
-ABC: + read_lib -w /home/soumyadeep25/Work/vlsi/tools/OpenROAD-flow-scripts/tools/OpenROAD/test/sky130hd/sky130_fd_sc_hd__tt_025C_1v80.lib 
-ABC: Parsing finished successfully.  Parsing time =     0.13 sec
+ABC: + read_lib -w /home/soumyadeep25/OpenSTA/test/sky130hd/sky130_fd_sc_hd__tt_025C_1v80.lib 
+ABC: Parsing finished successfully.  Parsing time =     0.09 sec
 ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_12" without logic function.
 ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_3" without logic function.
 ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_4" without logic function.
@@ -442,8 +442,8 @@ ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxbp_2
 ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxtp_1".
 ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxtp_2".
 ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxtp_4".
-ABC: Library "sky130_fd_sc_hd__tt_025C_1v80" from "/home/soumyadeep25/Work/vlsi/tools/OpenROAD-flow-scripts/tools/OpenROAD/test/sky130hd/sky130_fd_sc_hd__tt_025C_1v80.lib" has 334 cells (94 skipped: 63 seq; 13 tri-state; 18 no func; 0 dont_use; 0 with 2 outputs; 0 with 3+ outputs).  Time =     0.20 sec
-ABC: Memory =   19.81 MB. Time =     0.20 sec
+ABC: Library "sky130_fd_sc_hd__tt_025C_1v80" from "/home/soumyadeep25/OpenSTA/test/sky130hd/sky130_fd_sc_hd__tt_025C_1v80.lib" has 334 cells (94 skipped: 63 seq; 13 tri-state; 18 no func; 0 dont_use; 0 with 2 outputs; 0 with 3+ outputs).  Time =     0.13 sec
+ABC: Memory =   19.81 MB. Time =     0.13 sec
 ABC: Warning: Detected 9 multi-output cells (for example, "sky130_fd_sc_hd__fa_1").
 ABC: + strash 
 ABC: + &get -n 
@@ -594,6 +594,6 @@ Removed 0 unused cells and 681 unused wires.
 12.2. Executing DEMUXMAP pass.
 Dumping module `\mac_original'.
 
-End of script. Logfile hash: 03bcb7b857, CPU: user 1.07s system 0.12s, MEM: 51.00 MB peak
+End of script. Logfile hash: ca93eaae01, CPU: user 1.12s system 0.09s, MEM: 51.61 MB peak
 Yosys 0.60 (git sha1 5bafeb77d, g++ 11.4.0-1ubuntu1~22.04.3 -fPIC -O3)
-Time spent: 65% 1x abc (1 sec), 6% 11x opt_expr (0 sec), ...
+Time spent: 67% 1x abc (2 sec), 5% 1x stat (0 sec), ...
