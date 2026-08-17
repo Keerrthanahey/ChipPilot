@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import React from "react";
 import {
   CheckCircle2,
   XCircle,
@@ -8,128 +8,54 @@ import {
   ArrowRight,
   ShieldCheck,
   BarChart3,
-  Download,
 } from "lucide-react";
 
-import {
-  getCandidates,
-  getOptimizedRtlUrl,
-  getResults,
-} from "../services/api";
-
-const mapCandidate = (c) => {
-  const m = c.metrics || {};
-  const wns = typeof m.wns === "number" ? m.wns : null;
-  const area = typeof m.area === "number" ? m.area : null;
-  const timingMet =
-    typeof m.timing_met === "boolean"
-      ? m.timing_met
-      : wns !== null && wns >= 0;
-
-  return {
-    id: c.candidate_id,
-    area,
-    wns,
-    timing: timingMet ? "PASS" : "FAIL",
-    status:
-      wns !== null && wns >= 0 ? "FEASIBLE" : "REJECTED",
-    functionalRejected:
-      c.functional_status === "REJECTED_FUNCTIONAL",
-  };
-};
-
 function RTLResults() {
-  const jobId = sessionStorage.getItem("chipPilotJobId") || "";
+  const candidates = [
+    {
+      id: "candidate_001",
+      area: 9120,
+      wns: -0.12,
+      timing: "FAIL",
+      status: "REJECTED",
+    },
+    {
+      id: "candidate_002",
+      area: 8870,
+      wns: 0.03,
+      timing: "PASS",
+      status: "FEASIBLE",
+    },
+    {
+      id: "candidate_003",
+      area: 8450,
+      wns: 0.05,
+      timing: "PASS",
+      status: "BEST",
+    },
+    {
+      id: "candidate_004",
+      area: 9010,
+      wns: -0.04,
+      timing: "FAIL",
+      status: "REJECTED",
+    },
+    {
+      id: "candidate_005",
+      area: 8680,
+      wns: 0.01,
+      timing: "PASS",
+      status: "FEASIBLE",
+    },
+  ];
 
-  const [candidates, setCandidates] = useState([]);
-  const [best, setBest] = useState(null);
-  const [summary, setSummary] = useState(null);
-  const [physical, setPhysical] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-
-  useEffect(() => {
-    let cancelled = false;
-
-    const load = async () => {
-      if (!jobId) {
-        setError(
-          "No job was found. Upload an RTL design and run the optimization first."
-        );
-        setLoading(false);
-        return;
-      }
-
-      try {
-        const [res, cands] = await Promise.all([
-          getResults(jobId),
-          getCandidates(jobId),
-        ]);
-
-        if (cancelled) return;
-
-        if (res.status === "IN_PROGRESS") {
-          setError(
-            "Optimization is still running. Return to the Optimization page and wait for it to complete."
-          );
-        } else {
-          setCandidates(cands.map(mapCandidate));
-          setBest(res.best_candidate || null);
-          setSummary(res.optimization || {});
-          setPhysical(res.physical_design || null);
-        }
-      } catch (loadError) {
-        if (!cancelled) {
-          setError(loadError.message || "Failed to load results.");
-        }
-      } finally {
-        if (!cancelled) setLoading(false);
-      }
-    };
-
-    load();
-
-    return () => {
-      cancelled = true;
-    };
-  }, [jobId]);
-
-  const feasible = candidates.filter(
-    (candidate) => candidate.wns !== null && candidate.wns >= 0
+  const bestCandidate = candidates.find(
+    (candidate) => candidate.status === "BEST"
   );
 
-  const bestRow =
-    candidates.find(
-      (candidate) => best && candidate.id === best.id
-    ) || null;
-
-  if (loading) {
-    return (
-      <div className="rtl-page">
-        <div className="rtl-header">
-          <div>
-            <div className="rtl-eyebrow">
-              CHIP PILOT / RTL DESIGN SPACE EXPLORATION
-            </div>
-
-            <h1>RTL Results</h1>
-          </div>
-        </div>
-
-        <div className="rtl-card">
-          <div className="rtl-card-icon cyan">
-            <Activity size={22} />
-          </div>
-
-          <div>
-            <span className="rtl-card-label">Loading Results</span>
-            <strong>Fetching job data...</strong>
-            <small>Job {jobId}</small>
-          </div>
-        </div>
-      </div>
-    );
-  }
+  const feasibleCandidates = candidates.filter(
+    (candidate) => candidate.wns >= 0
+  );
 
   return (
     <div className="rtl-page">
@@ -149,32 +75,61 @@ function RTLResults() {
         </div>
 
         <div className="rtl-stage-badge">
-          {error ? (
-            <>
-              <XCircle size={17} />
-              UNAVAILABLE
-            </>
-          ) : (
-            <>
-              <CheckCircle2 size={17} />
-              RTL DSE COMPLETED
-            </>
-          )}
+          <CheckCircle2 size={17} />
+          RTL DSE COMPLETED
         </div>
       </div>
 
-      {error && (
-        <div className="interpretation-card">
-          <div className="interpretation-icon">
-            <XCircle size={21} />
-          </div>
-
+      {/* Workflow */}
+      <div className="rtl-workflow">
+        <div className="workflow-step completed">
+          <div className="workflow-number">01</div>
           <div>
-            <h3>Results unavailable</h3>
-            <p>{error}</p>
+            <strong>Functional Validation</strong>
+            <span>Completed</span>
           </div>
         </div>
-      )}
+
+        <ArrowRight className="workflow-arrow" size={20} />
+
+        <div className="workflow-step completed">
+          <div className="workflow-number">02</div>
+          <div>
+            <strong>Yosys</strong>
+            <span>Completed</span>
+          </div>
+        </div>
+
+        <ArrowRight className="workflow-arrow" size={20} />
+
+        <div className="workflow-step completed">
+          <div className="workflow-number">03</div>
+          <div>
+            <strong>OpenSTA</strong>
+            <span>Completed</span>
+          </div>
+        </div>
+
+        <ArrowRight className="workflow-arrow" size={20} />
+
+        <div className="workflow-step completed">
+          <div className="workflow-number">04</div>
+          <div>
+            <strong>DSE Selection</strong>
+            <span>Best feasible RTL selected</span>
+          </div>
+        </div>
+
+        <ArrowRight className="workflow-arrow" size={20} />
+
+        <div className="workflow-step pending">
+          <div className="workflow-number">05</div>
+          <div>
+            <strong>OpenROAD</strong>
+            <span>Final physical validation</span>
+          </div>
+        </div>
+      </div>
 
       {/* Summary Cards */}
       <div className="rtl-summary-grid">
@@ -185,11 +140,7 @@ function RTLResults() {
 
           <div>
             <span className="rtl-card-label">Candidates Evaluated</span>
-            <strong>
-              {summary
-                ? summary.candidates_evaluated ?? candidates.length
-                : candidates.length}
-            </strong>
+            <strong>{candidates.length}</strong>
             <small>RTL implementations</small>
           </div>
         </div>
@@ -201,7 +152,7 @@ function RTLResults() {
 
           <div>
             <span className="rtl-card-label">Timing Feasible</span>
-            <strong>{feasible.length}</strong>
+            <strong>{feasibleCandidates.length}</strong>
             <small>WNS ≥ 0 ns</small>
           </div>
         </div>
@@ -213,7 +164,7 @@ function RTLResults() {
 
           <div>
             <span className="rtl-card-label">Best Area</span>
-            <strong>{best && best.area !== null ? best.area : "—"}</strong>
+            <strong>{bestCandidate.area}</strong>
             <small>RTL area estimate</small>
           </div>
         </div>
@@ -225,11 +176,7 @@ function RTLResults() {
 
           <div>
             <span className="rtl-card-label">Best WNS</span>
-            <strong>
-              {best && typeof best.wns === "number"
-                ? `${best.wns.toFixed(2)} ns`
-                : "—"}
-            </strong>
+            <strong>{bestCandidate.wns.toFixed(2)} ns</strong>
             <small>Timing constraint satisfied</small>
           </div>
         </div>
@@ -245,7 +192,7 @@ function RTLResults() {
           <div>
             <div className="section-label">BEST FEASIBLE RTL CANDIDATE</div>
 
-            <h2>{best ? best.id : "No feasible candidate"}</h2>
+            <h2>{bestCandidate.id}</h2>
 
             <p>
               Selected using the RTL-level objective:
@@ -257,23 +204,17 @@ function RTLResults() {
         <div className="best-metrics">
           <div>
             <span>AREA</span>
-            <strong>{best && best.area !== null ? best.area : "—"}</strong>
+            <strong>{bestCandidate.area}</strong>
           </div>
 
           <div>
             <span>WNS</span>
-            <strong>
-              {best && typeof best.wns === "number"
-                ? `${best.wns.toFixed(2)} ns`
-                : "—"}
-            </strong>
+            <strong>{bestCandidate.wns.toFixed(2)} ns</strong>
           </div>
 
           <div>
             <span>TIMING</span>
-            <strong className="pass-text">
-              {best && best.timing_met ? "PASS" : "—"}
-            </strong>
+            <strong className="pass-text">PASS</strong>
           </div>
         </div>
       </div>
@@ -287,16 +228,10 @@ function RTLResults() {
             <p>Yosys + OpenSTA PPA evaluation</p>
           </div>
 
-          {best && (
-            <a
-              className="fast-flow-badge download-link"
-              href={getOptimizedRtlUrl(jobId)}
-              title="Download the optimized RTL"
-            >
-              <Download size={16} />
-              Download Optimized RTL
-            </a>
-          )}
+          <div className="fast-flow-badge">
+            <Activity size={16} />
+            FAST RTL FLOW
+          </div>
         </div>
 
         <div className="candidate-table-wrapper">
@@ -312,25 +247,16 @@ function RTLResults() {
             </thead>
 
             <tbody>
-              {candidates.length === 0 && (
-                <tr>
-                  <td colSpan={5}>
-                    <div className="table-note" style={{ margin: 0 }}>
-                      <Clock3 size={14} />
-                      No candidates were evaluated for this job.
-                    </div>
-                  </td>
-                </tr>
-              )}
-
               {candidates.map((candidate) => (
                 <tr
                   key={candidate.id}
-                  className={candidate.id === bestRow?.id ? "best-row" : ""}
+                  className={
+                    candidate.status === "BEST" ? "best-row" : ""
+                  }
                 >
                   <td>
                     <div className="candidate-name">
-                      {candidate.id === bestRow?.id && (
+                      {candidate.status === "BEST" && (
                         <span className="best-dot"></span>
                       )}
 
@@ -339,19 +265,17 @@ function RTLResults() {
                   </td>
 
                   <td className="metric-value">
-                    {candidate.area ?? "—"}
+                    {candidate.area}
                   </td>
 
                   <td
                     className={
-                      candidate.wns !== null && candidate.wns >= 0
+                      candidate.wns >= 0
                         ? "wns-pass"
                         : "wns-fail"
                     }
                   >
-                    {candidate.wns !== null
-                      ? `${candidate.wns.toFixed(2)} ns`
-                      : "—"}
+                    {candidate.wns.toFixed(2)} ns
                   </td>
 
                   <td>
@@ -369,11 +293,7 @@ function RTLResults() {
                   </td>
 
                   <td>
-                    {candidate.functionalRejected ? (
-                      <span className="status rejected">
-                        REJECTED (FUNCTIONAL)
-                      </span>
-                    ) : candidate.id === bestRow?.id ? (
+                    {candidate.status === "BEST" ? (
                       <span className="status best">
                         BEST FEASIBLE
                       </span>
@@ -422,7 +342,7 @@ function RTLResults() {
 
           <div className="openroad-status">
             <Clock3 size={16} />
-            {physical ? physical.status || "READY" : "READY"}
+            READY
           </div>
         </div>
 
@@ -440,7 +360,7 @@ function RTLResults() {
           <div className="flow-box completed-flow">
             <CheckCircle2 size={18} />
             <div>
-              <strong>{best ? best.id : "—"}</strong>
+              <strong>{bestCandidate.id}</strong>
               <span>Selected</span>
             </div>
           </div>
@@ -451,9 +371,7 @@ function RTLResults() {
             <Cpu size={18} />
             <div>
               <strong>OpenROAD</strong>
-              <span>
-                {physical ? physical.status || "Final validation" : "Final validation"}
-              </span>
+              <span>Final validation</span>
             </div>
           </div>
         </div>

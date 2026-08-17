@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   FileCode2,
   CheckCircle2,
@@ -21,21 +21,40 @@ function Configuration() {
 
   const navigate = useNavigate();
 
-  const [fileName] = useState(
-    () => sessionStorage.getItem("chipPilotFileName") || ""
-  );
-  const [topModule] = useState(
-    () => sessionStorage.getItem("chipPilotTopModule") || ""
-  );
+  const [fileName, setFileName] = useState("");
+  const [topModule, setTopModule] = useState("");
 
   const [candidateCount, setCandidateCount] = useState(20);
 
   const [functionalValidation, setFunctionalValidation] =
     useState(true);
 
-  const [openroadEnabled] = useState(true);
+  const [openroadEnabled, setOpenroadEnabled] =
+    useState(true);
 
   const [error, setError] = useState("");
+
+  /*
+   * Recover information entered on the Upload page.
+   */
+  useEffect(() => {
+
+    const storedFileName =
+      sessionStorage.getItem("chipPilotFileName");
+
+    const storedTopModule =
+      sessionStorage.getItem("chipPilotTopModule");
+
+    if (storedFileName) {
+      setFileName(storedFileName);
+    }
+
+    if (storedTopModule) {
+      setTopModule(storedTopModule);
+    }
+
+  }, []);
+
 
   /*
    * Start the RTL-level DSE.

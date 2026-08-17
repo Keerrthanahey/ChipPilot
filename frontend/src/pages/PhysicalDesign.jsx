@@ -1,110 +1,76 @@
-import { useEffect, useState } from "react";
+import { runPhysicalDesign } from "../services/api";
+import { useState } from "react";
 import {
   CheckCircle2,
   Clock3,
+  Play,
   Layers3,
   Map,
   Route,
   Activity,
   Cpu,
-  XCircle,
-  Download,
 } from "lucide-react";
 
-import {
-  getOptimizedRtlUrl,
-  getResults,
-} from "../services/api";
-
 function PhysicalDesign() {
-  const jobId = sessionStorage.getItem("chipPilotJobId") || "";
+  const [status, setStatus] = useState("waiting");
 
-  const [status, setStatus] = useState("loading");
-  const [best, setBest] = useState(null);
-  const [physical, setPhysical] = useState(null);
-  const [error, setError] = useState("");
+  const selectedCandidate = {
+    name: "candidate_003",
+    area: 8450,
+    wns: "0.05 ns",
+    timing: "PASS",
+  };
+
+  const [results, setResults] = useState({
+    physicalArea: null,
+    utilization: null,
+    wirelength: null,
+    congestion: null,
+    postRouteWns: null,
+  });
 
   const stages = [
-    { name: "Floorplanning", icon: Layers3, key: "floorplan" },
-    { name: "Placement", icon: Map, key: "placement" },
-    { name: "Clock Tree Synthesis", icon: Activity, key: "cts" },
-    { name: "Routing", icon: Route, key: "routing" },
-    { name: "Post-route STA", icon: Cpu, key: "sta" },
+    {
+      name: "Floorplanning",
+      icon: Layers3,
+      key: "floorplan",
+    },
+    {
+      name: "Placement",
+      icon: Map,
+      key: "placement",
+    },
+    {
+      name: "Clock Tree Synthesis",
+      icon: Activity,
+      key: "cts",
+    },
+    {
+      name: "Routing",
+      icon: Route,
+      key: "routing",
+    },
+    {
+      name: "Post-route STA",
+      icon: Cpu,
+      key: "sta",
+    },
   ];
 
-  useEffect(() => {
-    let cancelled = false;
+  const runOpenROAD = async () => {
+  try {
+    setStatus("running");
 
-    const load = async () => {
-      if (!jobId) {
-        setError(
-          "No job was found. Upload an RTL design and run the optimization first."
-        );
-        setStatus("error");
-        return;
-      }
+    const response = await runPhysicalDesign(selectedCandidate);
 
-      try {
-        const res = await getResults(jobId);
+    setResults(response);
 
-        if (cancelled) return;
-
-        if (res.status === "IN_PROGRESS") {
-          setStatus("waiting");
-          setError(
-            "Optimization is still running. OpenROAD runs automatically once the best feasible candidate is selected."
-          );
-          return;
-        }
-
-        setBest(res.best_candidate || null);
-        setPhysical(res.physical_design || null);
-
-        if (res.no_feasible_candidate) {
-          setStatus("waiting");
-          setError(
-            "No timing-feasible candidate was found, so OpenROAD was not run."
-          );
-        } else if (!res.physical_design) {
-          setStatus("waiting");
-          setError("Physical design has not run yet.");
-        } else {
-          const p = res.physical_design;
-          setStatus(
-            p.status === "COMPLETED"
-              ? "completed"
-              : p.status === "SKIPPED"
-              ? "waiting"
-              : "error"
-          );
-          if (p.status === "SKIPPED" && p.error) {
-            setError(p.error);
-          } else if (p.status !== "COMPLETED" && p.error) {
-            setError(p.error);
-          }
-        }
-      } catch (loadError) {
-        if (!cancelled) {
-          setError(loadError.message || "Failed to load physical-design results.");
-          setStatus("error");
-        }
-      }
-    };
-
-    load();
-
-    return () => {
-      cancelled = true;
-    };
-  }, [jobId]);
-
-  const metricEntries = physical
-    ? Object.entries(physical.metrics || {})
-    : [];
-
-  const artifactNames = physical
-    ? Object.keys(physical.artifacts || {})
-    : [];
+    setStatus("completed");
+  } catch (error) {
+    console.error("OpenROAD failed:", error);
+    setStatus("error");
+  }
+};
 
   return (
     <div className="page-container">
@@ -128,14 +94,10 @@ function PhysicalDesign() {
           {status === "waiting" && <Clock3 size={17} />}
           {status === "running" && <Activity size={17} />}
           {status === "completed" && <CheckCircle2 size={17} />}
-          {status === "error" && <XCircle size={17} />}
-          {status === "loading" && <Activity size={17} />}
 
-          {status === "loading" && "LOADING RESULTS"}
-          {status === "waiting" && "OPENROAD PENDING"}
+          {status === "waiting" && "WAITING FOR OPENROAD"}
           {status === "running" && "OPENROAD RUNNING"}
           {status === "completed" && "OPENROAD COMPLETED"}
-          {status === "error" && "OPENROAD UNAVAILABLE"}
         </div>
       </div>
 
@@ -172,7 +134,7 @@ function PhysicalDesign() {
 
         <div className="candidate-header">
           <div>
-            <h2>{best ? best.id : "No candidate"}</h2>
+            <h2>{selectedCandidate.name}</h2>
 
             <p>
               Selected by RTL-level DSE using the objective:
@@ -193,22 +155,18 @@ function PhysicalDesign() {
 
           <div className="metric-box">
             <span>RTL AREA</span>
-            <strong>{best && best.area !== null ? best.area : "—"}</strong>
+            <strong>{selectedCandidate.area}</strong>
           </div>
 
           <div className="metric-box">
             <span>RTL WNS</span>
-            <strong>
-              {best && typeof best.wns === "number"
-                ? `${best.wns.toFixed(2)} ns`
-                : "—"}
-            </strong>
+            <strong>{selectedCandidate.wns}</strong>
           </div>
 
           <div className="metric-box">
             <span>TIMING</span>
             <strong className="pass-text">
-              {best && best.timing_met ? "PASS" : "—"}
+              {selectedCandidate.timing}
             </strong>
           </div>
 
@@ -298,31 +256,7 @@ function PhysicalDesign() {
       </section>
 
 
-      {/* Status / Error */}
-      {error && (
-        <section className="interpretation-card">
-          <div className="interpretation-icon">
-            {status === "error" ? (
-              <XCircle size={21} />
-            ) : (
-              <Clock3 size={21} />
-            )}
-          </div>
-
-          <div>
-            <h3>
-              {status === "error"
-                ? "Physical design unavailable"
-                : "Physical design pending"}
-            </h3>
-
-            <p>{error}</p>
-          </div>
-        </section>
-      )}
-
-
-      {/* Run OpenROAD (informational) */}
+      {/* Run OpenROAD */}
       <section className="run-card">
 
         <div>
@@ -331,31 +265,45 @@ function PhysicalDesign() {
           </div>
 
           <h2>
-            OpenROAD on {best ? best.id : "the selected candidate"}
+            Run OpenROAD on {selectedCandidate.name}
           </h2>
 
           <p>
-            OpenROAD runs automatically in the backend after RTL-level
-            DSE has selected the best feasible candidate. No manual
-            trigger is required.
+            OpenROAD is executed only after RTL-level DSE has selected
+            the best feasible candidate.
           </p>
+
+          {status !== "completed" && (
+            <div className="demo-warning">
+              Frontend demonstration mode — real OpenROAD results will
+              come from the backend.
+            </div>
+          )}
         </div>
 
-        {best && (
-          <a
-            className="primary-button download-link"
-            href={getOptimizedRtlUrl(jobId)}
-          >
-            <Download size={18} />
-            Download Optimized RTL
-          </a>
-        )}
+        <button
+          className="primary-button"
+          onClick={runOpenROAD}
+          disabled={status === "running"}
+        >
+          {status === "running" ? (
+            <>
+              <Activity size={18} />
+              Running OpenROAD...
+            </>
+          ) : (
+            <>
+              <Play size={18} />
+              Run OpenROAD
+            </>
+          )}
+        </button>
 
       </section>
 
 
       {/* Results */}
-      {status === "completed" && physical && (
+      {status === "completed" && (
 
         <section className="results-card">
 
@@ -365,29 +313,34 @@ function PhysicalDesign() {
 
           <h2>OpenROAD Results</h2>
 
-          {metricEntries.length > 0 ? (
-            <div className="physical-results-grid">
+          <div className="physical-results-grid">
 
-              {metricEntries.map(([name, value]) => (
-                <div className="result-box" key={name}>
-                  <span>{name.toUpperCase()}</span>
-                  <strong>{String(value)}</strong>
-                </div>
-              ))}
-
+            <div className="result-box">
+              <span>PHYSICAL AREA</span>
+              <strong>{results.physicalArea}</strong>
             </div>
-          ) : (
-            <p className="muted">
-              No structured metrics were reported by the OpenROAD flow.
-            </p>
-          )}
 
-          {artifactNames.length > 0 && (
-            <div className="table-note">
-              <CheckCircle2 size={16} />
-              Artifacts produced: {artifactNames.join(", ")}
+            <div className="result-box">
+              <span>UTILIZATION</span>
+              <strong>{results.utilization}</strong>
             </div>
-          )}
+
+            <div className="result-box">
+              <span>WIRELENGTH</span>
+              <strong>{results.wirelength}</strong>
+            </div>
+
+            <div className="result-box">
+              <span>CONGESTION</span>
+              <strong>{results.congestion}</strong>
+            </div>
+
+            <div className="result-box">
+              <span>POST-ROUTE WNS</span>
+              <strong>{results.postRouteWns}</strong>
+            </div>
+
+          </div>
 
           <div className="validation-note">
             <CheckCircle2 size={20} />

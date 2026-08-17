@@ -8,15 +8,12 @@ import {
   ArrowRight,
   Trash2,
   Info,
-  Loader2,
 } from "lucide-react";
 
 import { Link, useNavigate } from "react-router-dom";
 
 import Sidebar from "../components/Sidebar";
 import Navbar from "../components/Navbar";
-
-import { uploadRTL } from "../services/api";
 
 function Upload() {
 
@@ -31,8 +28,6 @@ function Upload() {
   const [error, setError] = useState("");
 
   const [topModule, setTopModule] = useState("");
-
-  const [isUploading, setIsUploading] = useState(false);
 
 
   /* =========================
@@ -171,7 +166,7 @@ function Upload() {
      CONTINUE
   ========================= */
 
-  const handleContinue = async () => {
+  const handleContinue = () => {
 
     if (!file) {
 
@@ -183,65 +178,34 @@ function Upload() {
 
     }
 
-    setIsUploading(true);
-
-    setError("");
-
-    try {
-
-      const response = await uploadRTL(file);
-
-      const detectedTop =
-        response.top_module_detected || "";
-
-      const finalTopModule =
-        topModule.trim() || detectedTop;
-
-      if (!finalTopModule) {
-
-        setError(
-          "Could not detect the top module automatically. Please enter the top module name."
-        );
-
-        setIsUploading(false);
-
-        return;
-
-      }
-
-      sessionStorage.setItem(
-        "chipPilotJobId",
-        response.job_id
-      );
-
-      sessionStorage.setItem(
-        "chipPilotTopModule",
-        finalTopModule
-      );
-
-      sessionStorage.setItem(
-        "chipPilotDetectedTopModule",
-        detectedTop
-      );
-
-      sessionStorage.setItem(
-        "chipPilotFileName",
-        response.filename
-      );
-
-      navigate("/configuration");
-
-    } catch (uploadError) {
+    if (!topModule.trim()) {
 
       setError(
-        uploadError.message || "Upload failed."
+        "Please enter the top module name."
       );
 
-    } finally {
-
-      setIsUploading(false);
+      return;
 
     }
+
+    /*
+      Temporary frontend state.
+
+      Later this will be replaced with
+      a backend upload/API request.
+    */
+
+    sessionStorage.setItem(
+      "chipPilotTopModule",
+      topModule.trim()
+    );
+
+    sessionStorage.setItem(
+      "chipPilotFileName",
+      file.name
+    );
+
+    navigate("/configuration");
 
   };
 
@@ -533,20 +497,11 @@ function Upload() {
                   type="button"
                   className="primary-button"
                   onClick={handleContinue}
-                  disabled={isUploading}
                 >
 
-                  {isUploading ? (
-                    <>
-                      <Loader2 size={16} className="spin-icon" />
-                      Uploading...
-                    </>
-                  ) : (
-                    <>
-                      Continue
-                      <ArrowRight size={16} />
-                    </>
-                  )}
+                  Continue
+
+                  <ArrowRight size={16} />
 
                 </button>
 

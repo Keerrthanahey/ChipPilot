@@ -4570,24 +4570,3 @@ a {
     grid-template-columns: 1fr;
   }
 }
-
-/* ============================================================
-   Live backend wiring helpers
-   ============================================================ */
-
-.download-link {
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.status-badge.loading {
-  border: 1px solid #33415e;
-  color: #9badc9;
-  background: #111a2d;
-}
-
-.status-badge.error {
-  border: 1px solid #7d2c2c;
-  color: #ff8f8f;
-  background: #2a1010;
-}

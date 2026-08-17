@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import {
   ArrowLeft,
   CheckCircle2,
@@ -18,48 +18,6 @@ import { Link, useNavigate } from "react-router-dom";
 import Sidebar from "../components/Sidebar";
 import Navbar from "../components/Navbar";
 
-import {
-  getCandidates,
-  getJobStatus,
-  getResults,
-  startOptimization,
-} from "../services/api";
-
-const STATUS_STAGE = {
-  BASELINE_EVALUATION: { stage: "generation", progress: 10 },
-  GENERATING_CANDIDATES: { stage: "generation", progress: 25 },
-  FUNCTIONAL_VALIDATION: { stage: "validation", progress: 40 },
-  EVALUATING_CANDIDATES: { stage: "synthesis", progress: 55 },
-  SELECTING_BEST: { stage: "timing", progress: 75 },
-  PHYSICAL_DESIGN: { stage: "dse", progress: 90 },
-};
-
-const mapCandidate = (c) => {
-  const m = c.metrics || {};
-  const wns = typeof m.wns === "number" ? m.wns : null;
-  const area = typeof m.area === "number" ? m.area : null;
-  const pending =
-    c.evaluation_status === "PENDING" ||
-    c.evaluation_status === "RUNNING";
-  const timingMet =
-    typeof m.timing_met === "boolean"
-      ? m.timing_met
-      : wns !== null && wns >= 0;
-
-  return {
-    id: c.candidate_id,
-    area,
-    wns,
-    timing: pending
-      ? "PENDING"
-      : timingMet
-      ? "PASS"
-      : "FAIL",
-    status: c.evaluation_status,
-    functionalStatus: c.functional_status,
-  };
-};
-
 function Optimization() {
   const navigate = useNavigate();
 
@@ -68,25 +26,51 @@ function Optimization() {
 
   const [stage, setStage] = useState("ready");
 
-  const [candidates, setCandidates] = useState([]);
-  const [bestCandidate, setBestCandidate] = useState(null);
-  const [runError, setRunError] = useState("");
-
-  const pollTimer = useRef(null);
-
-  const jobId =
-    sessionStorage.getItem("chipPilotJobId") || "";
-
   const fileName =
-    sessionStorage.getItem("chipPilotFileName") ||
-    "alu_top.v";
+    sessionStorage.getItem("chipPilotFileName") || "alu_top.v";
 
   const topModule =
-    sessionStorage.getItem("chipPilotTopModule") ||
-    "alu_top";
+    sessionStorage.getItem("chipPilotTopModule") || "alu_top";
 
   const candidateCount =
     Number(sessionStorage.getItem("chipPilotCandidateCount")) || 20;
+
+  const candidates = [
+    {
+      id: "candidate_001",
+      area: 9120,
+      wns: -0.12,
+      timing: "FAIL",
+    },
+    {
+      id: "candidate_002",
+      area: 8870,
+      wns: 0.03,
+      timing: "PASS",
+    },
+    {
+      id: "candidate_003",
+      area: 8450,
+      wns: 0.05,
+      timing: "PASS",
+    },
+    {
+      id: "candidate_004",
+      area: 9010,
+      wns: -0.04,
+      timing: "FAIL",
+    },
+    {
+      id: "candidate_005",
+      area: 8680,
+      wns: 0.01,
+      timing: "PASS",
+    },
+  ];
+
+  const bestCandidate = candidates
+    .filter((candidate) => candidate.wns >= 0)
+    .sort((a, b) => a.area - b.area)[0];
 
   const stages = [
     {
@@ -121,87 +105,36 @@ function Optimization() {
     },
   ];
 
-  const stopPolling = () => {
-    if (pollTimer.current) {
-      clearTimeout(pollTimer.current);
-      pollTimer.current = null;
-    }
-  };
-
-  useEffect(() => stopPolling, []);
-
-  const poll = async () => {
-    try {
-      const status = await getJobStatus(jobId);
-
-      if (status.status === "FAILED") {
-        setRunError(status.message || "Optimization failed.");
-        setStage("error");
-        setIsRunning(false);
-        return;
-      }
-
-      const mapped = STATUS_STAGE[status.status];
-      if (mapped) {
-        setStage(mapped.stage);
-        setProgress(mapped.progress);
-      }
-
-      try {
-        const cands = await getCandidates(jobId);
-        setCandidates(cands.map(mapCandidate));
-      } catch {
-        // candidate history is not critical during polling
-      }
-
-      if (status.status === "COMPLETED") {
-        setStage("complete");
-        setProgress(100);
-        setIsRunning(false);
-        try {
-          const res = await getResults(jobId);
-          setBestCandidate(res.best_candidate || null);
-        } catch {
-          // results fetched again on the results page
-        }
-        return;
-      }
-
-      pollTimer.current = setTimeout(poll, 1500);
-    } catch {
-      pollTimer.current = setTimeout(poll, 1500);
-    }
-  };
-
-  const handleRunOptimization = async () => {
-    if (!jobId) {
-      setRunError(
-        "No job was found. Please upload your RTL design first."
-      );
-      setStage("error");
-      return;
-    }
-
-    stopPolling();
+  const handleRunOptimization = () => {
     setIsRunning(true);
     setProgress(10);
     setStage("generation");
-    setRunError("");
-    setCandidates([]);
-    setBestCandidate(null);
 
-    try {
-      await startOptimization({
-        jobId,
-        topModule,
-        maxCandidates: candidateCount,
-      });
-      pollTimer.current = setTimeout(poll, 1000);
-    } catch (error) {
-      setRunError(error.message || "Failed to start optimization.");
-      setStage("error");
+    setTimeout(() => {
+      setProgress(30);
+      setStage("validation");
+    }, 700);
+
+    setTimeout(() => {
+      setProgress(50);
+      setStage("synthesis");
+    }, 1400);
+
+    setTimeout(() => {
+      setProgress(72);
+      setStage("timing");
+    }, 2100);
+
+    setTimeout(() => {
+      setProgress(90);
+      setStage("dse");
+    }, 2800);
+
+    setTimeout(() => {
+      setProgress(100);
+      setStage("complete");
       setIsRunning(false);
-    }
+    }, 3500);
   };
 
   const getStageStatus = (stageId) => {
@@ -286,8 +219,6 @@ function Optimization() {
                   ? "Optimization Running"
                   : stage === "complete"
                   ? "Optimization Complete"
-                  : stage === "error"
-                  ? "Optimization Failed"
                   : "Ready to Run"}
               </div>
 
@@ -524,36 +455,12 @@ function Optimization() {
 
                     <tbody>
 
-                      {candidates.length === 0 && (
-
-                        <tr>
-
-                          <td colSpan={5}>
-
-                            <div className="table-note" style={{ margin: 0 }}>
-
-                              <Clock3 size={14} />
-
-                              {stage === "complete" || stage === "error"
-                                ? "No candidates were generated for this job."
-                                : "Waiting for the pipeline to generate and evaluate candidates..."}
-
-                            </div>
-
-                          </td>
-
-                        </tr>
-
-                      )}
-
                       {candidates.map((candidate) => {
 
                         const isBest =
-                          bestCandidate &&
                           candidate.id === bestCandidate.id;
 
                         const isFeasible =
-                          candidate.wns !== null &&
                           candidate.wns >= 0;
 
                         return (
@@ -581,28 +488,22 @@ function Optimization() {
 
                             <td>
                               <strong>
-                                {candidate.area ?? "—"}
+                                {candidate.area}
                               </strong>
                             </td>
 
 
                             <td>
 
-                              {candidate.wns !== null ? (
-                                <span
-                                  className={
-                                    candidate.wns >= 0
-                                      ? "wns-pass"
-                                      : "wns-fail"
-                                  }
-                                >
-                                  {candidate.wns.toFixed(2)} ns
-                                </span>
-                              ) : (
-                                <span className="wns-fail">
-                                  —
-                                </span>
-                              )}
+                              <span
+                                className={
+                                  candidate.wns >= 0
+                                    ? "wns-pass"
+                                    : "wns-fail"
+                                }
+                              >
+                                {candidate.wns.toFixed(2)} ns
+                              </span>
 
                             </td>
 
@@ -614,18 +515,10 @@ function Optimization() {
                                   <CheckCircle2 size={13} />
                                   PASS
                                 </span>
-                              ) : candidate.timing === "FAIL" ? (
+                              ) : (
                                 <span className="timing-fail">
                                   <XCircle size={13} />
                                   FAIL
-                                </span>
-                              ) : (
-                                <span className="timing-pass">
-                                  <RefreshCw
-                                    size={13}
-                                    className="spin-icon"
-                                  />
-                                  PENDING
                                 </span>
                               )}
 
@@ -634,23 +527,17 @@ function Optimization() {
 
                             <td>
 
-                              {candidate.wns !== null ? (
-                                <span
-                                  className={
-                                    isFeasible
-                                      ? "candidate-feasible"
-                                      : "candidate-infeasible"
-                                  }
-                                >
-                                  {isFeasible
-                                    ? "FEASIBLE"
-                                    : "REJECTED"}
-                                </span>
-                              ) : (
-                                <span className="candidate-infeasible">
-                                  EVALUATING
-                                </span>
-                              )}
+                              <span
+                                className={
+                                  isFeasible
+                                    ? "candidate-feasible"
+                                    : "candidate-infeasible"
+                                }
+                              >
+                                {isFeasible
+                                  ? "FEASIBLE"
+                                  : "REJECTED"}
+                              </span>
 
                             </td>
 
@@ -738,94 +625,68 @@ function Optimization() {
                 </div>
 
 
-                {bestCandidate ? (
-                  <>
-                    <div className="selected-candidate">
+                <div className="selected-candidate">
 
-                      <span>
-                        SELECTED RTL
-                      </span>
+                  <span>
+                    SELECTED RTL
+                  </span>
 
-                      <strong>
-                        {bestCandidate.id}
-                      </strong>
+                  <strong>
+                    {bestCandidate.id}
+                  </strong>
 
-                    </div>
+                </div>
 
 
-                    <div className="best-metrics">
+                <div className="best-metrics">
 
-                      <div>
+                  <div>
 
-                        <span>AREA</span>
+                    <span>AREA</span>
 
-                        <strong>
-                          {bestCandidate.area ?? "—"}
-                        </strong>
-
-                      </div>
-
-
-                      <div>
-
-                        <span>WNS</span>
-
-                        <strong className="success-text">
-                          {typeof bestCandidate.wns === "number"
-                            ? `${bestCandidate.wns.toFixed(2)} ns`
-                            : "—"}
-                        </strong>
-
-                      </div>
-
-                    </div>
-
-
-                    <div className="timing-result">
-
-                      <CheckCircle2 size={17} />
-
-                      <div>
-
-                        <strong>
-                          Timing PASS
-                        </strong>
-
-                        <span>
-                          Candidate satisfies WNS ≥ 0 ns
-                        </span>
-
-                      </div>
-
-                    </div>
-                  </>
-                ) : (
-                  <div className="openroad-locked">
-
-                    <Timer size={16} />
-
-                    <div>
-
-                      <strong>
-                        No selection yet
-                      </strong>
-
-                      <span>
-                        The best feasible candidate is chosen
-                        once all candidates have been evaluated.
-                      </span>
-
-                    </div>
+                    <strong>
+                      {bestCandidate.area}
+                    </strong>
 
                   </div>
-                )}
+
+
+                  <div>
+
+                    <span>WNS</span>
+
+                    <strong className="success-text">
+                      {bestCandidate.wns.toFixed(2)} ns
+                    </strong>
+
+                  </div>
+
+                </div>
+
+
+                <div className="timing-result">
+
+                  <CheckCircle2 size={17} />
+
+                  <div>
+
+                    <strong>
+                      Timing PASS
+                    </strong>
+
+                    <span>
+                      Candidate satisfies WNS ≥ 0 ns
+                    </span>
+
+                  </div>
+
+                </div>
 
 
                 <div className="selection-explanation">
 
-                  {bestCandidate
-                    ? `${bestCandidate.id} has the minimum area among the timing-feasible candidates evaluated.`
-                    : "Run the DSE evaluation to identify the minimum-area timing-feasible candidate."}
+                  Candidate 003 has the minimum area among
+                  the timing-feasible candidates shown above.
 
                 </div>
 
@@ -906,18 +767,6 @@ function Optimization() {
           </div>
 
 
-          {/* ERROR */}
-          {runError && (
-            <div className="configuration-error">
-
-              <XCircle size={17} />
-
-              {runError}
-
-            </div>
-          )}
-
-
           {/* ACTIONS */}
           <div className="optimization-actions">
 
@@ -961,8 +810,6 @@ function Optimization() {
                     <Play size={16} />
                     {stage === "complete"
                       ? "Run Again"
-                      : stage === "error"
-                      ? "Retry DSE Evaluation"
                       : "Start DSE Evaluation"}
                   </>
                 )}
