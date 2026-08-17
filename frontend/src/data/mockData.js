@@ -6,15 +6,15 @@ export const stats = [
 ];
 
 export const workflowSteps = [
-  { number: "01", title: "Upload RTL", description: "Upload Verilog/SystemVerilog source", color: "#557cff" },
-  { number: "02", title: "Baseline Eval", description: "Synthesize and time the original design", color: "#6b8aff" },
-  { number: "03", title: "Generate Candidates", description: "AI generates equivalent RTL implementations", color: "#7b96ff" },
-  { number: "04", title: "Functional Validation", description: "Verify equivalence of each candidate", color: "#8ba2ff" },
-  { number: "05", title: "Yosys + OpenSTA", description: "Synthesize and analyze timing for each", color: "#9baeff" },
-  { number: "06", title: "PPA Analysis", description: "Evaluate power, performance, area trade-offs", color: "#557cff" },
-  { number: "07", title: "Select Best", description: "DSE selects minimum-area feasible design", color: "#35d69a" },
-  { number: "08", title: "OpenROAD", description: "Physical implementation of selected RTL", color: "#35d69a" },
-  { number: "09", title: "Physical Validation", description: "Post-route STA confirms feasibility", color: "#35d69a" },
+  { number: "01", title: "Upload RTL", description: "Upload Verilog/SystemVerilog source for DSE analysis.", color: "#557cff" },
+  { number: "02", title: "Baseline Eval", description: "Synthesize and time the original design with Yosys.", color: "#6b8aff" },
+  { number: "03", title: "Generate Candidates", description: "AI generates functionally equivalent RTL implementations.", color: "#7b96ff" },
+  { number: "04", title: "Functional Validation", description: "Verify logical equivalence of each candidate.", color: "#8ba2ff" },
+  { number: "05", title: "Yosys + OpenSTA", description: "Synthesize and analyze timing for each candidate.", color: "#9baeff" },
+  { number: "06", title: "PPA Analysis", description: "Evaluate power, performance, and area trade-offs.", color: "#557cff" },
+  { number: "07", title: "Select Best", description: "DSE selects minimum-area feasible design with WNS >= 0.", color: "#35d69a" },
+  { number: "08", title: "OpenROAD", description: "Physical implementation of the selected RTL.", color: "#35d69a" },
+  { number: "09", title: "Physical Validation", description: "Post-route STA confirms timing feasibility.", color: "#35d69a" },
 ];
 
 export const domainCards = [
@@ -23,42 +23,42 @@ export const domainCards = [
     description: "Parse and evaluate Verilog implementations before entering the optimization loop.",
     icon: "Code2",
     color: "#557cff",
-    metadata: "Yosys Frontend · Verilog Parsing",
+    metadata: "Yosys Frontend \u00b7 Verilog Parsing",
   },
   {
     title: "AI Optimization",
     description: "Generate functionally equivalent RTL candidates using AI-assisted transformation.",
     icon: "Brain",
     color: "#9b7cff",
-    metadata: "LLM-Guided · Template Engine",
+    metadata: "LLM-Guided \u00b7 Template Engine",
   },
   {
     title: "PPA Exploration",
     description: "Explore the power-performance-area design space across multiple implementations.",
     icon: "BarChart3",
     color: "#35d69a",
-    metadata: "Pareto Analysis · Multi-Objective",
+    metadata: "Pareto Analysis \u00b7 Multi-Objective",
   },
   {
     title: "Timing Analysis",
     description: "Static timing analysis using OpenSTA to verify timing feasibility of each candidate.",
     icon: "Clock",
     color: "#e8b45a",
-    metadata: "OpenSTA · WNS/TNS",
+    metadata: "OpenSTA \u00b7 WNS/TNS",
   },
   {
     title: "Physical Design",
     description: "Run OpenROAD on the selected best feasible candidate for physical validation.",
     icon: "Cpu",
     color: "#ff6f83",
-    metadata: "Floorplan → Place → CTS → Route",
+    metadata: "Floorplan \u2192 Place \u2192 CTS \u2192 Route",
   },
   {
     title: "Design Space Exploration",
     description: "Coarse-to-fine strategy: fast RTL-level DSE followed by physical validation.",
     icon: "GitBranch",
     color: "#54d8e8",
-    metadata: "Coarse-to-Fine · Candidate Selection",
+    metadata: "Coarse-to-Fine \u00b7 Candidate Selection",
   },
 ];
 
@@ -119,7 +119,7 @@ export const physicalDesignStages = [
 
 export const resultsPreview = {
   metrics: [
-    { label: "Area", value: "9,820", unit: "μm²", change: "-21%" },
+    { label: "Area", value: "9,820", unit: "\u03bcm\u00b2", change: "-21%" },
     { label: "Cell Count", value: "2,156", unit: "cells", change: "-24%" },
     { label: "WNS", value: "+0.08", unit: "ns", change: "PASS" },
     { label: "TNS", value: "0.00", unit: "ns", change: "CLEAN" },
@@ -127,3 +127,24 @@ export const resultsPreview = {
     { label: "Critical Path", value: "3.42", unit: "ns", change: "" },
   ],
 };
+
+export const optimizationHistory = [
+  { run: 1, area: 12400, wns: -0.42, feasible: false },
+  { run: 2, area: 11200, wns: -0.28, feasible: false },
+  { run: 3, area: 10800, wns: -0.15, feasible: false },
+  { run: 4, area: 10200, wns: -0.08, feasible: false },
+  { run: 5, area: 9800, wns: 0.03, feasible: true },
+  { run: 6, area: 9500, wns: 0.05, feasible: true },
+  { run: 7, area: 9100, wns: 0.06, feasible: true },
+  { run: 8, area: 8900, wns: 0.08, feasible: true },
+  { run: 9, area: 8700, wns: 0.04, feasible: true },
+  { run: 10, area: 8450, wns: 0.05, feasible: true },
+];
+
+export const candidateTable = [
+  { id: "candidate_001", area: 9120, wns: -0.12, timing: "FAIL", status: "REJECTED" },
+  { id: "candidate_002", area: 8870, wns: 0.03, timing: "PASS", status: "FEASIBLE" },
+  { id: "candidate_003", area: 8450, wns: 0.05, timing: "PASS", status: "BEST" },
+  { id: "candidate_004", area: 9010, wns: -0.04, timing: "FAIL", status: "REJECTED" },
+  { id: "candidate_005", area: 8680, wns: 0.01, timing: "PASS", status: "FEASIBLE" },
+];
