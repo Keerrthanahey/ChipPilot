@@ -1,9 +1,8 @@
 const API_BASE_URL = "/api";
 
-export async function uploadRTL(file, topModule) {
+export async function uploadRTL(file) {
   const formData = new FormData();
   formData.append("file", file);
-  formData.append("top_module", topModule);
 
   const response = await fetch(`${API_BASE_URL}/upload`, {
     method: "POST",
@@ -18,50 +17,89 @@ export async function uploadRTL(file, topModule) {
   return await response.json();
 }
 
-export async function getDesignSummary() {
-  const response = await fetch(`${API_BASE_URL}/design-summary`);
-  if (!response.ok) throw new Error("Failed to fetch design summary");
-  return await response.json();
-}
-
-export async function runDSE(config) {
-  const response = await fetch(`${API_BASE_URL}/dse/run`, {
+export async function startOptimize(jobId, topModule, maxCandidates) {
+  const response = await fetch(`${API_BASE_URL}/optimize`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(config),
+    body: JSON.stringify({
+      job_id: jobId,
+      top_module: topModule || undefined,
+      max_candidates: maxCandidates || undefined,
+    }),
   });
 
   if (!response.ok) {
     const error = await response.json().catch(() => ({}));
-    throw new Error(error.detail || "DSE failed");
+    throw new Error(error.detail || "Optimization failed to start");
   }
 
   return await response.json();
 }
 
-export async function getDSEResults() {
-  const response = await fetch(`${API_BASE_URL}/dse/results`);
-  if (!response.ok) throw new Error("Failed to fetch DSE results");
-  return await response.json();
-}
-
-export async function runPhysicalDesign(candidate) {
-  const response = await fetch(`${API_BASE_URL}/physical-design/run`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ candidate }),
-  });
-
+export async function getJobStatus(jobId) {
+  const response = await fetch(`${API_BASE_URL}/job/${jobId}/status`);
   if (!response.ok) {
     const error = await response.json().catch(() => ({}));
-    throw new Error(error.detail || "OpenROAD physical design failed");
+    throw new Error(error.detail || "Failed to fetch job status");
   }
-
   return await response.json();
 }
 
-export async function getPhysicalResults() {
-  const response = await fetch(`${API_BASE_URL}/physical-design/results`);
-  if (!response.ok) throw new Error("Failed to fetch physical results");
+export async function getJobResults(jobId) {
+  const response = await fetch(`${API_BASE_URL}/job/${jobId}/results`);
+  if (!response.ok) {
+    const error = await response.json().catch(() => ({}));
+    throw new Error(error.detail || "Failed to fetch results");
+  }
+  return await response.json();
+}
+
+export async function getJobCandidates(jobId) {
+  const response = await fetch(`${API_BASE_URL}/job/${jobId}/candidates`);
+  if (!response.ok) {
+    const error = await response.json().catch(() => ({}));
+    throw new Error(error.detail || "Failed to fetch candidates");
+  }
+  return await response.json();
+}
+
+export async function getJobPareto(jobId) {
+  const response = await fetch(`${API_BASE_URL}/job/${jobId}/pareto`);
+  if (!response.ok) {
+    const error = await response.json().catch(() => ({}));
+    throw new Error(error.detail || "Failed to fetch Pareto data");
+  }
+  return await response.json();
+}
+
+export async function getJobReports(jobId) {
+  const response = await fetch(`${API_BASE_URL}/job/${jobId}/reports`);
+  if (!response.ok) {
+    const error = await response.json().catch(() => ({}));
+    throw new Error(error.detail || "Failed to fetch reports");
+  }
+  return await response.json();
+}
+
+export async function getJobRawFile(jobId, filePath) {
+  const response = await fetch(
+    `${API_BASE_URL}/job/${jobId}/raw?path=${encodeURIComponent(filePath)}`
+  );
+  if (!response.ok) throw new Error("Failed to fetch raw file");
+  return await response.text();
+}
+
+export async function downloadOptimizedRTL(jobId) {
+  const response = await fetch(`${API_BASE_URL}/job/${jobId}/optimized-rtl`);
+  if (!response.ok) {
+    const error = await response.json().catch(() => ({}));
+    throw new Error(error.detail || "Failed to download RTL");
+  }
+  return await response.blob();
+}
+
+export async function getSystemStatus() {
+  const response = await fetch("/system/status");
+  if (!response.ok) throw new Error("Failed to fetch system status");
   return await response.json();
 }

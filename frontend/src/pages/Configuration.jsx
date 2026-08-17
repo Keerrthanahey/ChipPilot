@@ -10,9 +10,12 @@ import {
   Play,
   Info,
   Zap,
+  Loader2,
 } from "lucide-react";
 
 import { Link, useNavigate } from "react-router-dom";
+
+import { startOptimize } from "../services/api";
 
 import Sidebar from "../components/Sidebar";
 import Navbar from "../components/Navbar";
@@ -23,6 +26,7 @@ function Configuration() {
 
   const [fileName, setFileName] = useState("");
   const [topModule, setTopModule] = useState("");
+  const [jobId, setJobId] = useState("");
 
   const [candidateCount, setCandidateCount] = useState(20);
 
@@ -33,17 +37,25 @@ function Configuration() {
     useState(true);
 
   const [error, setError] = useState("");
+  const [starting, setStarting] = useState(false);
 
   /*
    * Recover information entered on the Upload page.
    */
   useEffect(() => {
 
+    const storedJobId =
+      sessionStorage.getItem("chipPilotJobId");
+
     const storedFileName =
       sessionStorage.getItem("chipPilotFileName");
 
     const storedTopModule =
       sessionStorage.getItem("chipPilotTopModule");
+
+    if (storedJobId) {
+      setJobId(storedJobId);
+    }
 
     if (storedFileName) {
       setFileName(storedFileName);
@@ -62,12 +74,12 @@ function Configuration() {
    * OpenROAD is intentionally NOT used during
    * candidate evaluation.
    */
-  const handleStartOptimization = () => {
+  const handleStartOptimization = async () => {
 
-    if (!fileName) {
+    if (!jobId) {
 
       setError(
-        "No RTL file was found. Please upload an RTL design first."
+        "No job found. Please upload an RTL design first."
       );
 
       return;
@@ -95,36 +107,28 @@ function Configuration() {
     }
 
 
-    /*
-     * Save configuration for the next stage.
-     */
-    sessionStorage.setItem(
-      "chipPilotCandidateCount",
-      String(candidateCount)
-    );
+    setStarting(true);
+    setError("");
 
-    sessionStorage.setItem(
-      "chipPilotFunctionalValidation",
-      String(functionalValidation)
-    );
+    try {
 
-    sessionStorage.setItem(
-      "chipPilotOpenROAD",
-      String(openroadEnabled)
-    );
+      await startOptimize(
+        jobId,
+        topModule.trim(),
+        candidateCount
+      );
 
-    sessionStorage.setItem(
-      "chipPilotObjective",
-      "minimize_area"
-    );
+      navigate("/optimization");
 
-    sessionStorage.setItem(
-      "chipPilotTimingConstraint",
-      "WNS >= 0"
-    );
+    } catch (err) {
 
+      setError(err.message || "Failed to start optimization. Is the backend running?");
 
-    navigate("/optimization");
+    } finally {
+
+      setStarting(false);
+
+    }
 
   };
 
@@ -880,11 +884,20 @@ function Configuration() {
               type="button"
               className="primary-button start-button"
               onClick={handleStartOptimization}
+              disabled={starting}
             >
 
-              <Play size={16} />
-
-              Start RTL Optimization
+              {starting ? (
+                <>
+                  <Loader2 size={16} className="spin-icon" />
+                  Starting...
+                </>
+              ) : (
+                <>
+                  <Play size={16} />
+                  Start RTL Optimization
+                </>
+              )}
 
             </button>
 

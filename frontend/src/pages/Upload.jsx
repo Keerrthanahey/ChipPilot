@@ -8,9 +8,12 @@ import {
   ArrowRight,
   Trash2,
   Info,
+  Loader2,
 } from "lucide-react";
 
 import { Link, useNavigate } from "react-router-dom";
+
+import { uploadRTL } from "../services/api";
 
 import Sidebar from "../components/Sidebar";
 import Navbar from "../components/Navbar";
@@ -26,6 +29,7 @@ function Upload() {
   const [isDragging, setIsDragging] = useState(false);
 
   const [error, setError] = useState("");
+  const [uploading, setUploading] = useState(false);
 
   const [topModule, setTopModule] = useState("");
 
@@ -166,7 +170,7 @@ function Upload() {
      CONTINUE
   ========================= */
 
-  const handleContinue = () => {
+  const handleContinue = async () => {
 
     if (!file) {
 
@@ -188,24 +192,39 @@ function Upload() {
 
     }
 
-    /*
-      Temporary frontend state.
+    setUploading(true);
+    setError("");
 
-      Later this will be replaced with
-      a backend upload/API request.
-    */
+    try {
 
-    sessionStorage.setItem(
-      "chipPilotTopModule",
-      topModule.trim()
-    );
+      const result = await uploadRTL(file);
 
-    sessionStorage.setItem(
-      "chipPilotFileName",
-      file.name
-    );
+      sessionStorage.setItem(
+        "chipPilotJobId",
+        result.job_id
+      );
 
-    navigate("/configuration");
+      sessionStorage.setItem(
+        "chipPilotTopModule",
+        result.top_module_detected || topModule.trim()
+      );
+
+      sessionStorage.setItem(
+        "chipPilotFileName",
+        result.filename
+      );
+
+      navigate("/configuration");
+
+    } catch (err) {
+
+      setError(err.message || "Upload failed. Is the backend running?");
+
+    } finally {
+
+      setUploading(false);
+
+    }
 
   };
 
@@ -497,11 +516,20 @@ function Upload() {
                   type="button"
                   className="primary-button"
                   onClick={handleContinue}
+                  disabled={uploading}
                 >
 
-                  Continue
-
-                  <ArrowRight size={16} />
+                  {uploading ? (
+                    <>
+                      <Loader2 size={16} className="spin-icon" />
+                      Uploading...
+                    </>
+                  ) : (
+                    <>
+                      Continue
+                      <ArrowRight size={16} />
+                    </>
+                  )}
 
                 </button>
 

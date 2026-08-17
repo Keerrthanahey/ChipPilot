@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
   CheckCircle2,
@@ -11,66 +11,95 @@ import {
   Timer,
   XCircle,
   Zap,
+  AlertTriangle,
 } from "lucide-react";
 
 import { Link, useNavigate } from "react-router-dom";
+
+import { getJobStatus, getJobCandidates } from "../services/api";
 
 import Sidebar from "../components/Sidebar";
 import Navbar from "../components/Navbar";
 
 function Optimization() {
   const navigate = useNavigate();
+  const pollRef = useRef(null);
 
   const [isRunning, setIsRunning] = useState(false);
   const [progress, setProgress] = useState(0);
-
   const [stage, setStage] = useState("ready");
+  const [jobStatus, setJobStatus] = useState(null);
+  const [candidates, setCandidates] = useState([]);
+  const [error, setError] = useState("");
+
+  const jobId =
+    sessionStorage.getItem("chipPilotJobId") || "";
 
   const fileName =
-    sessionStorage.getItem("chipPilotFileName") || "alu_top.v";
+    sessionStorage.getItem("chipPilotFileName") || "design.v";
 
   const topModule =
-    sessionStorage.getItem("chipPilotTopModule") || "alu_top";
+    sessionStorage.getItem("chipPilotTopModule") || "unknown";
+
+  useEffect(() => {
+    if (!jobId) return;
+    pollJob();
+    pollRef.current = setInterval(pollJob, 2000);
+    return () => {
+      if (pollRef.current) clearInterval(pollRef.current);
+    };
+  }, [jobId]);
+
+  const pollJob = async () => {
+    if (!jobId) return;
+    try {
+      const status = await getJobStatus(jobId);
+      setJobStatus(status);
+
+      const p = status.progress || {};
+      const current = p.current || 0;
+      const total = p.total || 0;
+      const pct = total > 0 ? Math.round((current / total) * 100) : 0;
+      setProgress(pct);
+
+      const detail = (p.detail || "").toLowerCase();
+      if (status.status === "COMPLETED" || status.status === "DONE") {
+        setStage("complete");
+        setIsRunning(false);
+        if (pollRef.current) clearInterval(pollRef.current);
+        const cands = await getJobCandidates(jobId);
+        setCandidates(Array.isArray(cands) ? cands : []);
+      } else if (status.status === "FAILED") {
+        setStage("error");
+        setIsRunning(false);
+        if (pollRef.current) clearInterval(pollRef.current);
+        setError(status.message || "Optimization failed.");
+      } else {
+        if (detail.includes("generat")) setStage("generation");
+        else if (detail.includes("valid")) setStage("validation");
+        else if (detail.includes("synth") || detail.includes("yosys")) setStage("synthesis");
+        else if (detail.includes("timing") || detail.includes("sta")) setStage("timing");
+        else if (detail.includes("dse") || detail.includes("select")) setStage("dse");
+        else if (status.status === "RUNNING") setStage("generation");
+      }
+    } catch {
+      if (isRunning) {
+        setError("Lost connection to backend.");
+      }
+    }
+  };
+
+  const bestCandidate = candidates.length
+    ? candidates
+        .filter((c) => {
+          const wns = c.metrics?.wns ?? c.wns ?? -1;
+          return wns >= 0;
+        })
+        .sort((a, b) => (a.metrics?.area ?? a.area ?? Infinity) - (b.metrics?.area ?? b.area ?? Infinity))[0]
+    : null;
 
   const candidateCount =
-    Number(sessionStorage.getItem("chipPilotCandidateCount")) || 20;
-
-  const candidates = [
-    {
-      id: "candidate_001",
-      area: 9120,
-      wns: -0.12,
-      timing: "FAIL",
-    },
-    {
-      id: "candidate_002",
-      area: 8870,
-      wns: 0.03,
-      timing: "PASS",
-    },
-    {
-      id: "candidate_003",
-      area: 8450,
-      wns: 0.05,
-      timing: "PASS",
-    },
-    {
-      id: "candidate_004",
-      area: 9010,
-      wns: -0.04,
-      timing: "FAIL",
-    },
-    {
-      id: "candidate_005",
-      area: 8680,
-      wns: 0.01,
-      timing: "PASS",
-    },
-  ];
-
-  const bestCandidate = candidates
-    .filter((candidate) => candidate.wns >= 0)
-    .sort((a, b) => a.area - b.area)[0];
+    jobStatus?.progress?.total || 0;
 
   const stages = [
     {
@@ -105,41 +134,13 @@ function Optimization() {
     },
   ];
 
-  const handleRunOptimization = () => {
-    setIsRunning(true);
-    setProgress(10);
-    setStage("generation");
-
-    setTimeout(() => {
-      setProgress(30);
-      setStage("validation");
-    }, 700);
-
-    setTimeout(() => {
-      setProgress(50);
-      setStage("synthesis");
-    }, 1400);
-
-    setTimeout(() => {
-      setProgress(72);
-      setStage("timing");
-    }, 2100);
-
-    setTimeout(() => {
-      setProgress(90);
-      setStage("dse");
-    }, 2800);
-
-    setTimeout(() => {
-      setProgress(100);
-      setStage("complete");
-      setIsRunning(false);
-    }, 3500);
-  };
-
   const getStageStatus = (stageId) => {
     if (stage === "complete") {
       return "completed";
+    }
+
+    if (stage === "error") {
+      return "waiting";
     }
 
     const order = [
