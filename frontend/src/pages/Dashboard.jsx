@@ -1,4 +1,5 @@
 import LandingNavbar from "../components/LandingNavbar";
+import SystemStatus from "../components/SystemStatus";
 import Hero from "../components/Hero";
 import Stats from "../components/Stats";
 import DomainCards from "../components/DomainCards";
@@ -18,6 +19,10 @@ function Dashboard() {
       <LandingNavbar />
 
       <Hero />
+
+      <div className="section-container" style={{ maxWidth: "1200px", margin: "0 auto", padding: "0 32px" }}>
+        <SystemStatus />
+      </div>
 
       <Stats />
 

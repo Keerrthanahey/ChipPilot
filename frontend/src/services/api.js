@@ -1,6 +1,9 @@
 const API_BASE = import.meta.env.VITE_API_BASE_URL || "/api";
 const SYSTEM_BASE = API_BASE === "/api" ? "/system" : API_BASE.replace("/api", "/system");
 
+export const API_BASE_URL = API_BASE;
+export const SYSTEM_BASE_URL = SYSTEM_BASE;
+
 export async function uploadRTL(file) {
   const formData = new FormData();
   formData.append("file", file);
