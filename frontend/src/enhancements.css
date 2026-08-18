@@ -1,10 +1,9 @@
 /* =========================================================
-   CHIPPILOT UI ENHANCEMENTS
+   CHIPPILOT UI ENHANCEMENTS - PREMIUM GLASSMORPHISM DESIGN
    ========================================================= */
 
-
 /* =========================================================
-   CUSTOM CURSOR
+   CUSTOM CURSOR - PREMIUM GLOW
    ========================================================= */
 
 .cursor-dot {
@@ -18,7 +17,9 @@
   pointer-events: none;
   z-index: 99999;
   will-change: transform;
-  box-shadow: 0 0 10px rgba(85, 124, 255, 0.5);
+  box-shadow: 0 0 16px rgba(85, 124, 255, 0.8),
+              0 0 28px rgba(85, 124, 255, 0.4),
+              inset 0 0 4px rgba(255, 255, 255, 0.3);
 }
 
 .cursor-ring {
@@ -28,11 +29,12 @@
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  border: 1.5px solid rgba(85, 124, 255, 0.35);
+  border: 1.5px solid rgba(85, 124, 255, 0.5);
   pointer-events: none;
   z-index: 99998;
   will-change: transform, width, height;
   transition: width 0.25s ease, height 0.25s ease, border-color 0.25s ease;
+  box-shadow: 0 0 12px rgba(85, 124, 255, 0.3);
 }
 
 @media (pointer: coarse) {
@@ -42,18 +44,20 @@
   }
 }
 
-
 /* =========================================================
-   TILT CARD
+   TILT CARD - 3D PERSPECTIVE
    ========================================================= */
 
 .tilt-card {
-  transition: transform 0.15s ease-out;
+  transition: transform 0.15s ease-out, box-shadow 0.2s ease-out;
+  perspective: 1200px;
+  transform-style: preserve-3d;
 }
 
 .tilt-card:hover {
-  border-color: rgba(85, 124, 255, 0.3) !important;
-  box-shadow: 0 8px 32px rgba(85, 124, 255, 0.12);
+  border-color: rgba(85, 124, 255, 0.4) !important;
+  box-shadow: 0 12px 40px rgba(85, 124, 255, 0.15),
+              0 0 20px rgba(85, 124, 255, 0.08);
 }
 
 .tilt-glare {
@@ -62,11 +66,19 @@
   pointer-events: none;
   border-radius: inherit;
   z-index: 1;
+  opacity: 0;
+  transition: opacity 0.2s ease-out;
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.15) 0%, 
+    rgba(255, 255, 255, 0) 50%);
 }
 
+.tilt-card:hover .tilt-glare {
+  opacity: 1;
+}
 
 /* =========================================================
-   SECTION DIVIDER
+   SECTION DIVIDER - ENHANCED GRADIENT
    ========================================================= */
 
 .section-divider {
@@ -76,24 +88,37 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  background: linear-gradient(180deg,
+    rgba(85, 124, 255, 0.02) 0%,
+    rgba(85, 124, 255, 0.04) 50%,
+    rgba(85, 124, 255, 0.02) 100%);
 }
 
 .section-divider-line {
   width: 100%;
   height: 1px;
   max-width: 900px;
+  background: linear-gradient(90deg,
+    transparent,
+    rgba(85, 124, 255, 0.3) 20%,
+    rgba(85, 124, 255, 0.5) 50%,
+    rgba(85, 124, 255, 0.3) 80%,
+    transparent);
 }
 
 .section-divider-glow {
   position: absolute;
-  width: 300px;
-  height: 40px;
+  width: 400px;
+  height: 60px;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
   pointer-events: none;
+  background: radial-gradient(ellipse at center,
+    rgba(85, 124, 255, 0.15) 0%,
+    transparent 70%);
+  filter: blur(20px);
 }
-
 
 /* =========================================================
    LANDING PAGE ENHANCEMENTS
@@ -103,6 +128,13 @@
   position: relative;
   padding: 100px 40px;
   background: #080d18;
+  scroll-behavior: smooth;
+}
+
+@supports (scroll-behavior: smooth) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 .section-container {
@@ -126,6 +158,8 @@
   letter-spacing: 1.5px;
   margin-bottom: 20px;
   border-radius: 20px;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
 }
 
 .section-title {
@@ -145,9 +179,8 @@
   margin-right: auto;
 }
 
-
 /* =========================================================
-   DOMAIN CARDS GRID
+   DOMAIN CARDS GRID - ENHANCED GLASS
    ========================================================= */
 
 .domain-grid {
@@ -161,9 +194,42 @@
   border-radius: 14px;
   border: 1px solid rgba(85, 124, 255, 0.1);
   background: rgba(17, 26, 44, 0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   position: relative;
   overflow: hidden;
   cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.320, 1);
+}
+
+.domain-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  padding: 1px;
+  background: linear-gradient(135deg, 
+    rgba(85, 124, 255, 0.3), 
+    rgba(155, 124, 255, 0.1),
+    transparent);
+  -webkit-mask: 
+    linear-gradient(#fff 0 0) content-box, 
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.domain-card:hover {
+  border-color: rgba(85, 124, 255, 0.3);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(85, 124, 255, 0.12);
+}
+
+.domain-card:hover::before {
+  opacity: 1;
 }
 
 .domain-icon {
@@ -209,9 +275,8 @@
   }
 }
 
-
 /* =========================================================
-   PPA VISUALIZATION
+   PPA VISUALIZATION - ENHANCED CHARTS
    ========================================================= */
 
 .ppa-grid {
@@ -225,6 +290,14 @@
   border-radius: 14px;
   border: 1px solid rgba(85, 124, 255, 0.1);
   background: rgba(17, 26, 44, 0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ppa-chart-card:hover {
+  border-color: rgba(85, 124, 255, 0.2);
+  box-shadow: 0 8px 32px rgba(85, 124, 255, 0.08);
 }
 
 .ppa-card-header {
@@ -262,10 +335,12 @@
 
 .legend-dot.feasible {
   background: #35d69a;
+  box-shadow: 0 0 8px rgba(53, 214, 154, 0.4);
 }
 
 .legend-dot.infeasible {
   background: #ff6f83;
+  box-shadow: 0 0 8px rgba(255, 111, 131, 0.4);
 }
 
 .pareto-chart-container {
@@ -285,6 +360,14 @@
   border-radius: 8px;
   border: 1px solid rgba(36, 50, 74, 0.65);
   background: rgba(7, 13, 25, 0.45);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  transition: all 0.2s ease;
+}
+
+.pareto-metric:hover {
+  border-color: rgba(85, 124, 255, 0.2);
+  background: rgba(7, 13, 25, 0.65);
 }
 
 .pareto-metric span {
@@ -312,6 +395,8 @@
   border-radius: 14px;
   border: 1px solid rgba(85, 124, 255, 0.1);
   background: rgba(17, 26, 44, 0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 .convergence-chart {
@@ -329,7 +414,15 @@
   border-radius: 10px;
   border: 1px solid rgba(36, 50, 74, 0.65);
   background: rgba(17, 26, 44, 0.5);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   text-align: center;
+  transition: all 0.2s ease;
+}
+
+.ppa-mini-card:hover {
+  border-color: rgba(85, 124, 255, 0.2);
+  background: rgba(17, 26, 44, 0.7);
 }
 
 .ppa-mini-icon {
@@ -363,6 +456,7 @@
   border: 1px solid rgba(36, 50, 74, 0.8);
   background: rgba(8, 13, 24, 0.95);
   backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   font-size: 11px;
   color: #a1aec3;
 }
@@ -384,9 +478,8 @@
   }
 }
 
-
 /* =========================================================
-   AI RECOMMENDATION
+   AI RECOMMENDATION - GLOWING PANEL
    ========================================================= */
 
 .ai-card {
@@ -397,6 +490,27 @@
   border-radius: 14px;
   border: 1px solid rgba(85, 124, 255, 0.12);
   background: rgba(17, 26, 44, 0.5);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+}
+
+.ai-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(155, 124, 255, 0.1) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ai-card > * {
+  position: relative;
+  z-index: 1;
 }
 
 .ai-brain-icon {
@@ -513,9 +627,8 @@
   }
 }
 
-
 /* =========================================================
-   PPA COMPARISON
+   PPA COMPARISON - BEFORE/AFTER ENHANCED
    ========================================================= */
 
 .comparison-card {
@@ -523,6 +636,14 @@
   border-radius: 14px;
   border: 1px solid rgba(85, 124, 255, 0.12);
   background: rgba(17, 26, 44, 0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: all 0.3s ease;
+}
+
+.comparison-card:hover {
+  border-color: rgba(85, 124, 255, 0.2);
+  box-shadow: 0 8px 32px rgba(85, 124, 255, 0.08);
 }
 
 .comparison-header {
@@ -584,6 +705,12 @@
   border-radius: 10px;
   border: 1px solid rgba(36, 50, 74, 0.4);
   background: rgba(7, 13, 25, 0.35);
+  transition: all 0.2s ease;
+}
+
+.comparison-row:hover {
+  border-color: rgba(85, 124, 255, 0.15);
+  background: rgba(7, 13, 25, 0.55);
 }
 
 .comparison-metric-before,
@@ -663,9 +790,8 @@
   }
 }
 
-
 /* =========================================================
-   PHYSICAL DESIGN LANDING
+   PHYSICAL DESIGN LANDING - FLOW STAGES
    ========================================================= */
 
 .physical-flow-landing {
@@ -690,12 +816,28 @@
   border-radius: 12px;
   border: 1px solid rgba(85, 124, 255, 0.1);
   background: rgba(17, 26, 44, 0.5);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   position: relative;
   overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.320, 1);
+}
+
+.physical-flow-item:hover {
+  border-color: rgba(85, 124, 255, 0.2);
+  box-shadow: 0 6px 20px rgba(85, 124, 255, 0.1);
 }
 
 .physical-flow-item.final {
-  border-color: rgba(53, 214, 154, 0.25);
+  border-color: rgba(53, 214, 154, 0.3);
+  background: linear-gradient(135deg, 
+    rgba(53, 214, 154, 0.08),
+    rgba(53, 214, 154, 0.02));
+}
+
+.physical-flow-item.final:hover {
+  border-color: rgba(53, 214, 154, 0.4);
+  box-shadow: 0 6px 20px rgba(53, 214, 154, 0.12);
 }
 
 .pfi-icon-wrap {
@@ -754,6 +896,8 @@
   border-radius: 10px;
   border: 1px solid rgba(53, 214, 154, 0.15);
   background: rgba(53, 214, 154, 0.035);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
 }
 
 .policy-note > svg {
@@ -776,9 +920,8 @@
   margin: 0;
 }
 
-
 /* =========================================================
-   RESULTS PREVIEW
+   RESULTS PREVIEW - LANDING RESULTS
    ========================================================= */
 
 .results-grid-landing {
@@ -792,6 +935,15 @@
   border-radius: 12px;
   border: 1px solid rgba(85, 124, 255, 0.1);
   background: rgba(17, 26, 44, 0.5);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: all 0.3s ease;
+}
+
+.result-card-landing:hover {
+  border-color: rgba(85, 124, 255, 0.2);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(85, 124, 255, 0.1);
 }
 
 .rcl-top {
@@ -876,7 +1028,6 @@
     grid-template-columns: 1fr;
   }
 }
-
 
 /* =========================================================
    LANDING FOOTER
@@ -978,7 +1129,6 @@
   }
 }
 
-
 /* =========================================================
    NAVIGATION HOVER LINKS
    ========================================================= */
@@ -1008,7 +1158,6 @@
   color: #f5f7fb !important;
 }
 
-
 /* =========================================================
    PRIMARY BUTTON GLOW
    ========================================================= */
@@ -1033,7 +1182,6 @@
   opacity: 1;
 }
 
-
 /* =========================================================
    CARDS GLASSMORPHISM ENHANCEMENTS
    ========================================================= */
@@ -1047,6 +1195,193 @@
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
 }
 
+/* =========================================================
+   LOADING SKELETONS
+   ========================================================= */
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(85, 124, 255, 0.05),
+    rgba(85, 124, 255, 0.1),
+    rgba(85, 124, 255, 0.05)
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+  border-radius: 8px;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton-text {
+  height: 14px;
+  margin-bottom: 8px;
+}
+
+.skeleton-title {
+  height: 24px;
+  margin-bottom: 12px;
+}
+
+.skeleton-card {
+  padding: 24px;
+  border-radius: 12px;
+  border: 1px solid rgba(85, 124, 255, 0.1);
+  background: rgba(17, 26, 44, 0.5);
+}
+
+.skeleton-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.skeleton-row > * {
+  flex: 1;
+}
+
+/* =========================================================
+   ERROR STATES
+   ========================================================= */
+
+.error-state {
+  padding: 40px 24px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 111, 131, 0.2);
+  background: rgba(255, 111, 131, 0.04);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.error-state-icon {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: rgba(255, 111, 131, 0.1);
+  color: #ff6f83;
+}
+
+.error-state h3 {
+  color: #f5f7fb;
+  font-size: 18px;
+  margin: 0;
+}
+
+.error-state p {
+  color: #a1aec3;
+  font-size: 14px;
+  margin: 0;
+}
+
+.error-state button {
+  margin-top: 8px;
+}
+
+/* =========================================================
+   UNAVAILABLE STATE
+   ========================================================= */
+
+.unavailable-state {
+  padding: 40px 24px;
+  border-radius: 12px;
+  border: 1px solid rgba(85, 124, 255, 0.15);
+  background: rgba(85, 124, 255, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.unavailable-icon {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: rgba(85, 124, 255, 0.1);
+  color: #557cff;
+}
+
+.unavailable-state h3 {
+  color: #f5f7fb;
+  font-size: 16px;
+  margin: 0;
+}
+
+.unavailable-state p {
+  color: #a1aec3;
+  font-size: 13px;
+  margin: 0;
+  max-width: 400px;
+}
+
+/* =========================================================
+   CONNECTION STATUS
+   ========================================================= */
+
+.api-status {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 1px solid rgba(85, 124, 255, 0.2);
+  background: rgba(17, 26, 44, 0.9);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  z-index: 50;
+}
+
+.api-status.connected {
+  border-color: rgba(53, 214, 154, 0.2);
+  color: #35d69a;
+}
+
+.api-status.connecting {
+  border-color: rgba(85, 124, 255, 0.2);
+  color: #557cff;
+}
+
+.api-status.error {
+  border-color: rgba(255, 111, 131, 0.2);
+  color: #ff6f83;
+}
+
+.api-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+}
+
+@media (max-width: 768px) {
+  .api-status {
+    bottom: 16px;
+    right: 16px;
+    padding: 10px 14px;
+    font-size: 11px;
+  }
+}
 
 /* =========================================================
    REDUCED MOTION
@@ -1070,7 +1405,6 @@
   }
 }
 
-
 /* =========================================================
    FOCUS STATES (Accessibility)
    ========================================================= */
@@ -1091,7 +1425,6 @@ textarea:focus-visible,
   outline-offset: 4px;
   border-radius: 4px;
 }
-
 
 /* =========================================================
    RESPONSIVE LANDING SECTIONS
@@ -1128,5 +1461,13 @@ textarea:focus-visible,
 
   .section-subtitle {
     font-size: 13px;
+  }
+
+  .domain-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .results-grid-landing {
+    grid-template-columns: 1fr;
   }
 }

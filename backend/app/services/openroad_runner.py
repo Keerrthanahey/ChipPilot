@@ -13,7 +13,7 @@ from pathlib import Path
 
 from ..config import settings
 from ..models import CandidateRecord, PhysicalDesignResult
-from .execution import ToolAvailability, run_linux_command
+from .execution import ToolAvailability, resolve_lib_path, run_linux_command
 
 
 class OpenRoadRunner:
@@ -69,7 +69,7 @@ class OpenRoadRunner:
         env = {
             "TOP": top_module,
             "RTL": str(rtl_path),
-            "LIB": settings.lib_path,
+            "LIB": resolve_lib_path(),
         }
         commands = [
             f"cp {rtl_path.name} design.v 2>/dev/null || true",

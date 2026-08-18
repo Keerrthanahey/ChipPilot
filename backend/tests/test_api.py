@@ -194,5 +194,5 @@ def test_optimized_rtl_before_completion(api):
 
 
 def test_status_unknown_job(api):
-    r = api.get("/job/nope/status")
+    r = api.get("/api/job/nope/status")
     assert r.status_code == 404

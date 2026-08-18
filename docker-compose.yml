@@ -1,0 +1,27 @@
+version: "3.8"
+
+services:
+  backend:
+    build: ./backend
+    container_name: chippilot-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/app:/app/app
+      - ./backend/technology:/app/technology
+      - ./backend/rtl_optimized:/app/rtl_optimized
+      - ./backend/work:/app/work
+    environment:
+      - EXECUTION_MODE=native
+      - OBJECTIVE=min_area
+      - WNS_THRESHOLD=0
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: chippilot-frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+    restart: unless-stopped

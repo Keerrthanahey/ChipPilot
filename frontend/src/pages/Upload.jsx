@@ -17,6 +17,7 @@ import { uploadRTL } from "../services/api";
 
 import Sidebar from "../components/Sidebar";
 import Navbar from "../components/Navbar";
+import ParticleField from "../components/ParticleField";
 
 function Upload() {
 
@@ -232,6 +233,7 @@ function Upload() {
   return (
 
     <div className="app-container">
+      <ParticleField />
 
       <Sidebar />
 

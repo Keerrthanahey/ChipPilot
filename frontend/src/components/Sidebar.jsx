@@ -6,6 +6,7 @@ import {
   Activity,
   BarChart3,
   Cpu,
+  Brain,
 } from "lucide-react";
 
 import { NavLink } from "react-router-dom";
@@ -38,6 +39,7 @@ function Sidebar() {
     { name: "Upload RTL", path: "/upload", icon: Upload },
     { name: "Configuration", path: "/configuration", icon: Settings },
     { name: "Optimization", path: "/optimization", icon: Activity },
+    { name: "AI Optimization", path: "/ai-optimization", icon: Brain },
     { name: "RTL Results", path: "/rtl-results", icon: BarChart3 },
     { name: "Physical Design", path: "/physical-design", icon: Cpu },
   ];

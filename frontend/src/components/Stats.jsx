@@ -1,42 +1,6 @@
-import { useRef, useState, useEffect } from "react";
-import { motion, useInView } from "framer-motion";
+import { motion } from "framer-motion";
 import { stats } from "../data/mockData";
-
-function AnimatedNumber({ value, suffix, suffixLabel }) {
-  const [count, setCount] = useState(0);
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true });
-
-  useEffect(() => {
-    if (!inView) return;
-    let start = 0;
-    const end = value;
-    const duration = 1500;
-    const startTime = performance.now();
-
-    const animate = (now) => {
-      const elapsed = now - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setCount(Math.round(start + (end - start) * eased));
-      if (progress < 1) requestAnimationFrame(animate);
-    };
-
-    requestAnimationFrame(animate);
-  }, [inView, value]);
-
-  return (
-    <span ref={ref} style={{ fontSize: 40, fontWeight: 800, color: "#f5f7fb", letterSpacing: "-1px" }}>
-      {count}
-      {suffix || ""}
-      {suffixLabel && (
-        <span style={{ fontSize: 14, fontWeight: 600, color: "#7895ff", marginLeft: 6 }}>
-          {suffixLabel}
-        </span>
-      )}
-    </span>
-  );
-}
+import AnimatedNumber from "./AnimatedNumber";
 
 export default function Stats() {
   return (
@@ -73,7 +37,12 @@ export default function Stats() {
               background: "rgba(17,26,44,0.5)",
             }}
           >
-            <AnimatedNumber value={stat.value} suffix={stat.suffix} suffixLabel={stat.suffixLabel} />
+            <AnimatedNumber 
+              value={stat.value} 
+              suffix={stat.suffix} 
+              suffixLabel={stat.suffixLabel} 
+              style={{ fontSize: 40, fontWeight: 800, color: "#f5f7fb", letterSpacing: "-1px" }} 
+            />
             <div style={{ marginTop: 8, fontSize: 14, fontWeight: 600, color: "#e5e7ee" }}>
               {stat.label}
             </div>

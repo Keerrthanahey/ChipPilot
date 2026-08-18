@@ -19,6 +19,7 @@ import { startOptimize } from "../services/api";
 
 import Sidebar from "../components/Sidebar";
 import Navbar from "../components/Navbar";
+import ParticleField from "../components/ParticleField";
 
 function Configuration() {
 
@@ -136,6 +137,7 @@ function Configuration() {
   return (
 
     <div className="app-container">
+      <ParticleField />
 
       <Sidebar />
 

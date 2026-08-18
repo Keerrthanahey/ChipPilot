@@ -8,6 +8,31 @@ import { getSystemStatus } from "../services/api";
 
 function Navbar() {
   const [systemInfo, setSystemInfo] = useState(null);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    const mainContent = document.querySelector(".main-content");
+    const handleContainerScroll = () => {
+      if (mainContent) {
+        setScrolled(mainContent.scrollTop > 20);
+      }
+    };
+    if (mainContent) {
+      mainContent.addEventListener("scroll", handleContainerScroll, { passive: true });
+    }
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (mainContent) {
+        mainContent.removeEventListener("scroll", handleContainerScroll);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     let mounted = true;
@@ -30,7 +55,7 @@ function Navbar() {
   const isConnected = systemInfo != null;
 
   return (
-    <header className="navbar">
+    <header className={`navbar ${scrolled ? "scrolled" : ""}`}>
       <div className="navbar-title">
         CHIP PILOT
         <span> / DESIGN SPACE EXPLORATION</span>

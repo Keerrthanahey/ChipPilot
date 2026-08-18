@@ -19,6 +19,8 @@ import { getJobResults } from "../services/api";
 
 import Sidebar from "../components/Sidebar";
 import Navbar from "../components/Navbar";
+import ParticleField from "../components/ParticleField";
+import AnimatedNumber from "../components/AnimatedNumber";
 
 function PhysicalDesign() {
   const [loading, setLoading] = useState(true);
@@ -72,6 +74,7 @@ function PhysicalDesign() {
   if (loading) {
     return (
       <div className="app-container">
+        <ParticleField />
         <Sidebar />
         <Navbar />
         <main className="main-content">
@@ -89,6 +92,7 @@ function PhysicalDesign() {
   if (error && !results) {
     return (
       <div className="app-container">
+        <ParticleField />
         <Sidebar />
         <Navbar />
         <main className="main-content">
@@ -109,6 +113,7 @@ function PhysicalDesign() {
 
   return (
     <div className="app-container">
+      <ParticleField />
       <Sidebar />
       <Navbar />
 
@@ -279,7 +284,9 @@ function PhysicalDesign() {
                     <div className="rtl-card-icon green"><Cpu size={22} /></div>
                     <div>
                       <span className="rtl-card-label">Physical Area</span>
-                      <strong>{pdMetrics.area}</strong>
+                      <strong>
+                        <AnimatedNumber value={pdMetrics.area} />
+                      </strong>
                     </div>
                   </div>
                 )}
@@ -288,7 +295,9 @@ function PhysicalDesign() {
                     <div className="rtl-card-icon blue"><Layers3 size={22} /></div>
                     <div>
                       <span className="rtl-card-label">Utilization</span>
-                      <strong>{pdMetrics.utilization}</strong>
+                      <strong>
+                        <AnimatedNumber value={pdMetrics.utilization} />
+                      </strong>
                     </div>
                   </div>
                 )}
@@ -297,7 +306,9 @@ function PhysicalDesign() {
                     <div className="rtl-card-icon purple"><Route size={22} /></div>
                     <div>
                       <span className="rtl-card-label">Wirelength</span>
-                      <strong>{pdMetrics.wirelength}</strong>
+                      <strong>
+                        <AnimatedNumber value={pdMetrics.wirelength} />
+                      </strong>
                     </div>
                   </div>
                 )}
@@ -306,7 +317,9 @@ function PhysicalDesign() {
                     <div className="rtl-card-icon cyan"><Map size={22} /></div>
                     <div>
                       <span className="rtl-card-label">Congestion</span>
-                      <strong>{pdMetrics.congestion}</strong>
+                      <strong>
+                        <AnimatedNumber value={pdMetrics.congestion} />
+                      </strong>
                     </div>
                   </div>
                 )}
@@ -315,7 +328,9 @@ function PhysicalDesign() {
                     <div className="rtl-card-icon green"><Clock3 size={22} /></div>
                     <div>
                       <span className="rtl-card-label">Post-Route WNS</span>
-                      <strong>{pdMetrics.post_route_wns} ns</strong>
+                      <strong>
+                        <AnimatedNumber value={pdMetrics.post_route_wns} decimals={2} suffix=" ns" />
+                      </strong>
                     </div>
                   </div>
                 )}

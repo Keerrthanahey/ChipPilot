@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import {
   CheckCircle2,
   XCircle,
@@ -13,7 +13,7 @@ import {
   Download,
 } from "lucide-react";
 
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 import {
   getJobResults,
@@ -23,9 +23,10 @@ import {
 
 import Sidebar from "../components/Sidebar";
 import Navbar from "../components/Navbar";
+import ParticleField from "../components/ParticleField";
+import AnimatedNumber from "../components/AnimatedNumber";
 
 function RTLResults() {
-  const navigate = useNavigate();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [results, setResults] = useState(null);
@@ -33,16 +34,7 @@ function RTLResults() {
 
   const jobId = sessionStorage.getItem("chipPilotJobId") || "";
 
-  useEffect(() => {
-    if (!jobId) {
-      setError("No job found. Please upload an RTL design first.");
-      setLoading(false);
-      return;
-    }
-    fetchResults();
-  }, [jobId]);
-
-  const fetchResults = async () => {
+  const fetchResults = useCallback(async () => {
     try {
       setLoading(true);
       setError("");
@@ -59,7 +51,16 @@ function RTLResults() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [jobId]);
+
+  useEffect(() => {
+    if (!jobId) {
+      setError("No job found. Please upload an RTL design first.");
+      setLoading(false);
+      return;
+    }
+    fetchResults();
+  }, [jobId, fetchResults]);
 
   const handleDownloadRTL = async () => {
     try {
@@ -82,7 +83,6 @@ function RTLResults() {
   const optimization = results?.optimization || {};
   const physicalDesign = results?.physical_design || null;
   const improvement = results?.improvement || {};
-  const pareto = results?.pareto || [];
 
   const feasibleCandidates = candidates.filter(
     (c) => (c.metrics?.wns ?? c.wns ?? -1) >= 0
@@ -91,6 +91,7 @@ function RTLResults() {
   if (loading) {
     return (
       <div className="app-container">
+        <ParticleField />
         <Sidebar />
         <Navbar />
         <main className="main-content">
@@ -108,6 +109,7 @@ function RTLResults() {
   if (error && !results) {
     return (
       <div className="app-container">
+        <ParticleField />
         <Sidebar />
         <Navbar />
         <main className="main-content">
@@ -136,6 +138,7 @@ function RTLResults() {
 
   return (
     <div className="app-container">
+      <ParticleField />
       <Sidebar />
       <Navbar />
 
@@ -233,7 +236,9 @@ function RTLResults() {
               </div>
               <div>
                 <span className="rtl-card-label">Candidates Evaluated</span>
-                <strong>{optimization.candidates_generated || candidates.length}</strong>
+                <strong>
+                  <AnimatedNumber value={optimization.candidates_generated || candidates.length} />
+                </strong>
                 <small>RTL implementations</small>
               </div>
             </div>
@@ -244,7 +249,9 @@ function RTLResults() {
               </div>
               <div>
                 <span className="rtl-card-label">Timing Feasible</span>
-                <strong>{feasibleCandidates.length}</strong>
+                <strong>
+                  <AnimatedNumber value={feasibleCandidates.length} />
+                </strong>
                 <small>WNS ≥ 0 ns</small>
               </div>
             </div>
@@ -255,7 +262,9 @@ function RTLResults() {
               </div>
               <div>
                 <span className="rtl-card-label">Best Area</span>
-                <strong>{best?.area ?? "N/A"}</strong>
+                <strong>
+                  {best?.area ? <AnimatedNumber value={best.area} /> : "N/A"}
+                </strong>
                 <small>RTL area estimate</small>
               </div>
             </div>
@@ -266,7 +275,13 @@ function RTLResults() {
               </div>
               <div>
                 <span className="rtl-card-label">Best WNS</span>
-                <strong>{best?.wns != null ? `${best.wns.toFixed(2)} ns` : "N/A"}</strong>
+                <strong>
+                  {best?.wns != null ? (
+                    <AnimatedNumber value={best.wns} decimals={2} suffix=" ns" />
+                  ) : (
+                    "N/A"
+                  )}
+                </strong>
                 <small>Timing constraint {best?.wns >= 0 ? "satisfied" : "violated"}</small>
               </div>
             </div>

@@ -24,9 +24,9 @@ fi
 # ============================================================
 
 # Total mapped cell count
-# Example:  761 8.58E+03 cells
-CELLS=$(grep -E '^[[:space:]]*[0-9]+[[:space:]]+[0-9.eE+-]+[[:space:]]+cells$' \
-    "$YOSYS_LOG" | tail -1 | awk '{print $1}')
+# Example: Number of cells: 761
+CELLS=$(grep -E "Number of cells:" "$YOSYS_LOG" |
+    tail -1 | awk '{print $NF}')
 
 # Total chip area
 # Example: Chip area for module '\deep_chain_3stage': 8579.478400

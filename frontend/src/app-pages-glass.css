@@ -1,0 +1,227 @@
+/* =========================================================
+   APP PAGES - PREMIUM GLASSMORPHISM UPGRADE
+   ========================================================= */
+
+/* Card backgrounds with glassmorphism */
+.candidate-card,
+.flow-card,
+.run-card,
+.results-card,
+.card {
+  background: rgba(17, 26, 44, 0.6) !important;
+  border: 1px solid rgba(85, 124, 255, 0.15) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.320, 1) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2) !important;
+}
+
+.candidate-card:hover,
+.flow-card:hover,
+.run-card:hover,
+.results-card:hover,
+.card:hover {
+  border-color: rgba(85, 124, 255, 0.3) !important;
+  box-shadow: 0 8px 32px rgba(85, 124, 255, 0.12) !important;
+  background: rgba(17, 26, 44, 0.8) !important;
+}
+
+.candidate-card {
+  border-color: rgba(53, 214, 154, 0.25) !important;
+  background: linear-gradient(135deg, rgba(13, 33, 31, 0.6), rgba(17, 26, 44, 0.6)) !important;
+}
+
+.candidate-card:hover {
+  border-color: rgba(53, 214, 154, 0.4) !important;
+  box-shadow: 0 8px 32px rgba(53, 214, 154, 0.12) !important;
+}
+
+.info-banner {
+  background: linear-gradient(135deg, rgba(9, 37, 31, 0.6), rgba(16, 27, 50, 0.6)) !important;
+  border: 1px solid rgba(53, 214, 154, 0.2) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  transition: all 0.3s ease !important;
+}
+
+.info-banner:hover {
+  border-color: rgba(53, 214, 154, 0.3) !important;
+  box-shadow: 0 8px 24px rgba(53, 214, 154, 0.1) !important;
+}
+
+/* Metric boxes enhancement */
+.metric-box,
+.result-box {
+  background: rgba(16, 25, 43, 0.7) !important;
+  border: 1px solid rgba(85, 124, 255, 0.12) !important;
+  backdrop-filter: blur(4px) !important;
+  -webkit-backdrop-filter: blur(4px) !important;
+  transition: all 0.2s ease !important;
+}
+
+.metric-box:hover,
+.result-box:hover {
+  border-color: rgba(85, 124, 255, 0.2) !important;
+  background: rgba(16, 25, 43, 0.9) !important;
+  box-shadow: 0 4px 12px rgba(85, 124, 255, 0.08) !important;
+}
+
+/* Physical stage enhancement */
+.physical-stage {
+  background: rgba(14, 23, 40, 0.6) !important;
+  border: 1px solid rgba(85, 124, 255, 0.12) !important;
+  backdrop-filter: blur(6px) !important;
+  -webkit-backdrop-filter: blur(6px) !important;
+  transition: all 0.2s ease !important;
+}
+
+.physical-stage:hover {
+  border-color: rgba(85, 124, 255, 0.2) !important;
+  box-shadow: 0 4px 16px rgba(85, 124, 255, 0.06) !important;
+}
+
+.physical-stage.completed {
+  border-color: rgba(53, 214, 154, 0.3) !important;
+  background: rgba(12, 37, 31, 0.6) !important;
+}
+
+.physical-stage.completed:hover {
+  border-color: rgba(53, 214, 154, 0.4) !important;
+  box-shadow: 0 4px 16px rgba(53, 214, 154, 0.1) !important;
+}
+
+.physical-stage.running {
+  border-color: rgba(243, 201, 79, 0.25) !important;
+  background: rgba(37, 32, 12, 0.6) !important;
+}
+
+.physical-stage.running:hover {
+  border-color: rgba(243, 201, 79, 0.4) !important;
+  box-shadow: 0 4px 16px rgba(243, 201, 79, 0.08) !important;
+}
+
+/* Primary button enhancement */
+.primary-button {
+  position: relative !important;
+  overflow: hidden !important;
+  box-shadow: 0 4px 12px rgba(88, 124, 255, 0.3) !important;
+  transition: all 0.3s ease !important;
+}
+
+.primary-button::before {
+  content: '' !important;
+  position: absolute !important;
+  inset: 0 !important;
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.2), transparent 70%) !important;
+  opacity: 0 !important;
+  transition: opacity 0.3s ease !important;
+  pointer-events: none !important;
+}
+
+.primary-button:hover {
+  background: #6d8dff !important;
+  box-shadow: 0 6px 20px rgba(88, 124, 255, 0.4) !important;
+}
+
+.primary-button:hover::before {
+  opacity: 1 !important;
+}
+
+/* Page container background */
+.page-container {
+  background: transparent !important;
+}
+
+/* Page header styling */
+.page-header {
+  padding-bottom: 30px !important;
+  border-bottom: 1px solid rgba(85, 124, 255, 0.1) !important;
+}
+
+/* Selected metrics enhancement */
+.selected-metric {
+  background: rgba(16, 25, 43, 0.7) !important;
+  border: 1px solid rgba(85, 124, 255, 0.12) !important;
+  backdrop-filter: blur(4px) !important;
+  transition: all 0.2s ease !important;
+}
+
+.selected-metric:hover {
+  border-color: rgba(85, 124, 255, 0.2) !important;
+  background: rgba(16, 25, 43, 0.9) !important;
+}
+
+/* Responsive adjustments for app pages */
+@media (max-width: 1100px) {
+  .page-header {
+    flex-direction: column !important;
+  }
+
+  .candidate-header {
+    flex-direction: column !important;
+  }
+
+  .metrics-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .page-container {
+    padding: 24px !important;
+  }
+
+  .page-header h1 {
+    font-size: 28px !important;
+  }
+
+  .metrics-grid,
+  .physical-flow,
+  .physical-results-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .page-header {
+    border-bottom: none !important;
+    margin-bottom: 20px !important;
+  }
+
+  .candidate-header,
+  .run-card {
+    flex-direction: column !important;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Sidebar and Navbar Premium Glassmorphism */
+.sidebar {
+  background: rgba(8, 13, 24, 0.45) !important;
+  border-right: 1px solid rgba(85, 124, 255, 0.15) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  transition: all 0.3s ease !important;
+}
+
+.navbar {
+  background: rgba(8, 13, 24, 0.25) !important;
+  border-bottom: 1px solid transparent !important;
+  backdrop-filter: blur(8px) saturate(1.2) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(1.2) !important;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.navbar.scrolled {
+  background: rgba(8, 13, 24, 0.88) !important;
+  border-bottom: 1px solid rgba(85, 124, 255, 0.15) !important;
+  backdrop-filter: blur(24px) saturate(1.2) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(1.2) !important;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3) !important;
+}

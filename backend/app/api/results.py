@@ -2,12 +2,11 @@
 
 from __future__ import annotations
 
-import json
 import zipfile
 from pathlib import Path
 
 from fastapi import APIRouter, HTTPException
-from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
+from fastapi.responses import FileResponse, JSONResponse
 
 from ..storage.store import JobStore
 
@@ -98,7 +97,7 @@ async def job_raw(job_id: str, path: str):
     _require_job(store, job_id)
     base = store.job_dir(job_id).resolve()
     target = (base / path).resolve()
-    if not str(target).startswith(str(base)):
+    if not target.is_relative_to(base):
         raise HTTPException(status_code=400, detail="Path escapes the job workspace.")
     if not target.is_file():
         raise HTTPException(status_code=404, detail=f"File not found: {path}")

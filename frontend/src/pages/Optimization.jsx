@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useCallback } from "react";
 import {
   ArrowLeft,
   CheckCircle2,
@@ -11,7 +11,6 @@ import {
   Timer,
   XCircle,
   Zap,
-  AlertTriangle,
 } from "lucide-react";
 
 import { Link, useNavigate } from "react-router-dom";
@@ -20,6 +19,7 @@ import { getJobStatus, getJobCandidates } from "../services/api";
 
 import Sidebar from "../components/Sidebar";
 import Navbar from "../components/Navbar";
+import ParticleField from "../components/ParticleField";
 
 function Optimization() {
   const navigate = useNavigate();
@@ -30,7 +30,6 @@ function Optimization() {
   const [stage, setStage] = useState("ready");
   const [jobStatus, setJobStatus] = useState(null);
   const [candidates, setCandidates] = useState([]);
-  const [error, setError] = useState("");
 
   const jobId =
     sessionStorage.getItem("chipPilotJobId") || "";
@@ -41,16 +40,7 @@ function Optimization() {
   const topModule =
     sessionStorage.getItem("chipPilotTopModule") || "unknown";
 
-  useEffect(() => {
-    if (!jobId) return;
-    pollJob();
-    pollRef.current = setInterval(pollJob, 2000);
-    return () => {
-      if (pollRef.current) clearInterval(pollRef.current);
-    };
-  }, [jobId]);
-
-  const pollJob = async () => {
+  const pollJob = useCallback(async () => {
     if (!jobId) return;
     try {
       const status = await getJobStatus(jobId);
@@ -73,7 +63,6 @@ function Optimization() {
         setStage("error");
         setIsRunning(false);
         if (pollRef.current) clearInterval(pollRef.current);
-        setError(status.message || "Optimization failed.");
       } else {
         if (detail.includes("generat")) setStage("generation");
         else if (detail.includes("valid")) setStage("validation");
@@ -83,11 +72,18 @@ function Optimization() {
         else if (status.status === "RUNNING") setStage("generation");
       }
     } catch {
-      if (isRunning) {
-        setError("Lost connection to backend.");
-      }
+      // Connection error
     }
-  };
+  }, [jobId]);
+
+  useEffect(() => {
+    if (!jobId) return;
+    pollJob();
+    pollRef.current = setInterval(() => pollJob(), 2000);
+    return () => {
+      if (pollRef.current) clearInterval(pollRef.current);
+    };
+  }, [jobId, pollJob]);
 
   const bestCandidate = candidates.length
     ? candidates
@@ -169,8 +165,13 @@ function Optimization() {
     return "waiting";
   };
 
+  const handleRunOptimization = () => {
+    navigate("/configuration");
+  };
+
   return (
     <div className="app-container">
+      <ParticleField />
       <Sidebar />
 
       <Navbar />
@@ -459,16 +460,12 @@ function Optimization() {
                       {candidates.map((candidate) => {
 
                         const isBest =
-                          candidate.id === bestCandidate.id;
+                          bestCandidate && candidate.id === bestCandidate.id;
 
                         const isFeasible =
                           candidate.wns >= 0;
 
-  const handleRunOptimization = () => {
-    navigate("/configuration");
-  };
-
-  return (
+                        return (
                           <tr
                             key={candidate.id}
                             className={
@@ -609,93 +606,95 @@ function Optimization() {
 
 
               {/* BEST CANDIDATE */}
-              <div className="card best-candidate-card">
+              {bestCandidate && (
+                <div className="card best-candidate-card">
 
-                <div className="best-header">
+                  <div className="best-header">
 
-                  <div>
-                    <span className="small-card-label">
-                      DSE SELECTION
-                    </span>
+                    <div>
+                      <span className="small-card-label">
+                        DSE SELECTION
+                      </span>
 
-                    <h2>
-                      Best Feasible Candidate
-                    </h2>
-                  </div>
+                      <h2>
+                        Best Feasible Candidate
+                      </h2>
+                    </div>
 
-                  <div className="best-check">
-                    <CheckCircle2 size={20} />
-                  </div>
-
-                </div>
-
-
-                <div className="selected-candidate">
-
-                  <span>
-                    SELECTED RTL
-                  </span>
-
-                  <strong>
-                    {bestCandidate.id}
-                  </strong>
-
-                </div>
-
-
-                <div className="best-metrics">
-
-                  <div>
-
-                    <span>AREA</span>
-
-                    <strong>
-                      {bestCandidate.area}
-                    </strong>
+                    <div className="best-check">
+                      <CheckCircle2 size={20} />
+                    </div>
 
                   </div>
 
 
-                  <div>
-
-                    <span>WNS</span>
-
-                    <strong className="success-text">
-                      {bestCandidate.wns.toFixed(2)} ns
-                    </strong>
-
-                  </div>
-
-                </div>
-
-
-                <div className="timing-result">
-
-                  <CheckCircle2 size={17} />
-
-                  <div>
-
-                    <strong>
-                      Timing PASS
-                    </strong>
+                  <div className="selected-candidate">
 
                     <span>
-                      Candidate satisfies WNS ≥ 0 ns
+                      SELECTED RTL
                     </span>
+
+                    <strong>
+                      {bestCandidate.id}
+                    </strong>
+
+                  </div>
+
+
+                  <div className="best-metrics">
+
+                    <div>
+
+                      <span>AREA</span>
+
+                      <strong>
+                        {bestCandidate.area}
+                      </strong>
+
+                    </div>
+
+
+                    <div>
+
+                      <span>WNS</span>
+
+                      <strong className="success-text">
+                        {bestCandidate.wns.toFixed(2)} ns
+                      </strong>
+
+                    </div>
+
+                  </div>
+
+
+                  <div className="timing-result">
+
+                    <CheckCircle2 size={17} />
+
+                    <div>
+
+                      <strong>
+                        Timing PASS
+                      </strong>
+
+                      <span>
+                        Candidate satisfies WNS ≥ 0 ns
+                      </span>
+
+                    </div>
+
+                  </div>
+
+
+                  <div className="selection-explanation">
+
+                    This candidate has the minimum area among
+                    the timing-feasible candidates shown above.
 
                   </div>
 
                 </div>
-
-
-                <div className="selection-explanation">
-
-                  Candidate 003 has the minimum area among
-                  the timing-feasible candidates shown above.
-
-                </div>
-
-              </div>
+              )}
 
 
               {/* OPENROAD LOCKED */}

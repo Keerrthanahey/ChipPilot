@@ -1,0 +1,26 @@
+{
+  "design": "deep_chain_original",
+  "rtl": "rtl/deep_chain_original.v",
+
+  "area": 4076.409600,
+
+  "cells": 438,
+  "combinational_cells": 406,
+  "sequential_cells": 32,
+  "sequential_area": 640.614400,
+
+  "wns": -2.46,
+  "tns": -9.68,
+
+  "worst_slack": -2.462,
+
+  "timing_met": false,
+
+  "worst_path": {
+    "startpoint": "a[0] (input port clocked by clk)",
+    "endpoint": "_811_ (rising edge-triggered flip-flop clocked by clk)",
+    "delay": 12.344,
+    "required_time": 9.882,
+    "arrival_time": 12.344
+  }
+}

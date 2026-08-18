@@ -4578,6 +4578,9 @@ a {
 .landing-page {
   min-height: 100vh;
   background: var(--background);
+  width: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
 }
 
 .landing-section {
