@@ -110,8 +110,8 @@ def test_search_survives_evaluation_failure(job):
     assert outcome.best_candidate is not None
     assert outcome.best_candidate.evaluation_status == "COMPLETED"
     assert outcome.best_candidate.metrics is not None
-    # pipelined (candidate_001) has lowest area among feasible
-    assert outcome.best_candidate.candidate_id == "candidate_001"
+    # best feasible candidate has lowest area (pipelined: 5391.4)
+    assert outcome.best_candidate.metrics.area == 5391.4
 
 
 def test_search_stops_at_candidate_budget(job):
