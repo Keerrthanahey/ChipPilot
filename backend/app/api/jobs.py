@@ -23,6 +23,7 @@ async def optimize(req: OptimizeRequest) -> OptimizeResponse:
             req.job_id,
             req.top_module,
             max_candidates=req.max_candidates,
+            objective=req.objective,
         )
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc

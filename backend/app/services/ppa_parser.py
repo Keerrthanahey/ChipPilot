@@ -257,7 +257,7 @@ def parse_ppa_csv(csv_text: str) -> Optional[dict]:
                     result["wns"] = float(parts[5]) if parts[5] and parts[5] != "null" else None
                     result["tns"] = float(parts[6]) if parts[6] and parts[6] != "null" else None
                 if len(parts) >= 5:
-                    result["cells"] = int(parts[1]) if parts[1] and parts[1] != "null" else None
+                    result["cells"] = int(parts[2]) if parts[2] and parts[2] != "null" else None
                     result["seq_cells"] = int(parts[3]) if parts[3] and parts[3] != "null" else None
                     result["seq_area"] = float(parts[4]) if parts[4] and parts[4] != "null" else None
                 return result

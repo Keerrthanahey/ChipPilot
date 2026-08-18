@@ -29,6 +29,11 @@ frontend/.env
 # Temporary
 *.tmp
 *.bak
+tmp_extract/
+.git_msg
+.git_msg2
+GIT_MSG
+MSG
 
 # WSL / EDA artifacts (job work dirs created at runtime)
 backend/jobs/*/work/

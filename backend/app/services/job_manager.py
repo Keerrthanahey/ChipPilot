@@ -44,7 +44,8 @@ class JobManager:
     # ------------------------------------------------------------------ public
 
     def start_optimization(
-        self, job_id: str, top_module: str | None = None, max_candidates: int | None = None
+        self, job_id: str, top_module: str | None = None, max_candidates: int | None = None,
+        objective: str | None = None,
     ) -> str:
         meta = self.store.load_metadata(job_id)
         if not meta:
@@ -69,7 +70,7 @@ class JobManager:
         self.store.save_progress(job_id, ProgressInfo(status="BASELINE_EVALUATION"))
         self.store.update_metadata(job_id, status="BASELINE_EVALUATION")
 
-        engine = self.search_engine or SearchEngine(self.store)
+        engine = self.search_engine or SearchEngine(self.store, objective=objective)
         thread = threading.Thread(
             target=self._run,
             args=(job_id, top_module, engine, max_candidates),
