@@ -8,6 +8,7 @@ import {
   GitBranch,
 } from "lucide-react";
 
+import TiltCard from "./TiltCard";
 import { domainCards } from "../data/mockData";
 
 const iconMap = {
@@ -31,6 +32,13 @@ const cardVariants = {
     },
   }),
 };
+
+function hexToRgb(hex) {
+  const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+  return result
+    ? `${parseInt(result[1], 16)}, ${parseInt(result[2], 16)}, ${parseInt(result[3], 16)}`
+    : "85, 124, 255";
+}
 
 export default function DomainCards() {
   return (
@@ -68,36 +76,36 @@ export default function DomainCards() {
             return (
               <motion.div
                 key={card.title}
-                className="domain-card"
                 custom={i}
                 variants={cardVariants}
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true, margin: "-60px" }}
-                whileHover={{ y: -4, transition: { duration: 0.2 } }}
               >
+                <TiltCard className="domain-card">
 
-                <div
-                  className="domain-icon"
-                  style={{
-                    background: `rgba(${hexToRgb(card.color)}, 0.1)`,
-                    color: card.color,
-                  }}
-                >
-                  {Icon && <Icon size={22} />}
-                </div>
+                  <div
+                    className="domain-icon"
+                    style={{
+                      background: `rgba(${hexToRgb(card.color)}, 0.1)`,
+                      color: card.color,
+                    }}
+                  >
+                    {Icon && <Icon size={22} />}
+                  </div>
 
-                <h3>{card.title}</h3>
+                  <h3>{card.title}</h3>
 
-                <p>{card.description}</p>
+                  <p>{card.description}</p>
 
-                <span
-                  className="domain-metadata"
-                  style={{ color: card.color }}
-                >
-                  {card.metadata}
-                </span>
+                  <span
+                    className="domain-metadata"
+                    style={{ color: card.color }}
+                  >
+                    {card.metadata}
+                  </span>
 
+                </TiltCard>
               </motion.div>
             );
           })}
@@ -107,12 +115,4 @@ export default function DomainCards() {
       </div>
     </section>
   );
-}
-
-
-function hexToRgb(hex) {
-  const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
-  return result
-    ? `${parseInt(result[1], 16)}, ${parseInt(result[2], 16)}, ${parseInt(result[3], 16)}`
-    : "85, 124, 255";
 }

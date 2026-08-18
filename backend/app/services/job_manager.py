@@ -233,5 +233,20 @@ class JobManager:
         )
 
 
+_default_manager: JobManager | None = None
+_default_manager_lock = threading.Lock()
+
+
 def default_job_manager() -> JobManager:
-    return JobManager()
+    """Return a process-wide singleton JobManager.
+
+    Thread-safe: the lock ensures only one instance is created even under
+    concurrent requests. All API endpoints share the same store and thread
+    registry so the "already running" guard works correctly.
+    """
+    global _default_manager
+    if _default_manager is None:
+        with _default_manager_lock:
+            if _default_manager is None:
+                _default_manager = JobManager()
+    return _default_manager

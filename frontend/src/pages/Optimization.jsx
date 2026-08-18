@@ -464,7 +464,11 @@ function Optimization() {
                         const isFeasible =
                           candidate.wns >= 0;
 
-                        return (
+  const handleRunOptimization = () => {
+    navigate("/configuration");
+  };
+
+  return (
                           <tr
                             key={candidate.id}
                             className={

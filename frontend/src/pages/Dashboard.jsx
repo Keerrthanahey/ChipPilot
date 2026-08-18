@@ -9,6 +9,7 @@ import PpaComparison from "../components/PpaComparison";
 import PhysicalDesignSection from "../components/PhysicalDesignSection";
 import ResultsPreview from "../components/ResultsPreview";
 import Footer from "../components/Footer";
+import SectionDivider from "../components/SectionDivider";
 
 function Dashboard() {
   return (
@@ -20,19 +21,35 @@ function Dashboard() {
 
       <Stats />
 
+      <SectionDivider color="#557cff" />
+
       <DomainCards />
+
+      <SectionDivider color="#9b7cff" />
 
       <Workflow />
 
+      <SectionDivider color="#557cff" />
+
       <PpaVisualization />
+
+      <SectionDivider color="#35d69a" />
 
       <AiRecommendation />
 
+      <SectionDivider color="#557cff" />
+
       <PpaComparison />
+
+      <SectionDivider color="#35d69a" />
 
       <PhysicalDesignSection />
 
+      <SectionDivider color="#9b7cff" />
+
       <ResultsPreview />
+
+      <SectionDivider color="#557cff" />
 
       <Footer />
 

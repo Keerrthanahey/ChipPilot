@@ -21,6 +21,7 @@ export default function LandingNavbar() {
 
   return (
     <header
+      className="landing-navbar"
       style={{
         position: "fixed",
         top: 0,
@@ -33,13 +34,16 @@ export default function LandingNavbar() {
         justifyContent: "space-between",
         padding: "0 40px",
         background: scrolled
-          ? "rgba(8, 13, 24, 0.85)"
-          : "rgba(8, 13, 24, 0.3)",
-        backdropFilter: scrolled ? "blur(20px)" : "blur(8px)",
+          ? "rgba(8, 13, 24, 0.88)"
+          : "rgba(8, 13, 24, 0.25)",
+        backdropFilter: scrolled ? "blur(24px) saturate(1.2)" : "blur(8px)",
         borderBottom: scrolled
           ? "1px solid rgba(85, 124, 255, 0.15)"
           : "1px solid transparent",
-        transition: "all 0.3s ease",
+        boxShadow: scrolled
+          ? "0 4px 30px rgba(0, 0, 0, 0.3)"
+          : "none",
+        transition: "all 0.35s cubic-bezier(0.4, 0, 0.2, 1)",
       }}
     >
       <Link to="/" style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none" }}>
@@ -66,36 +70,42 @@ export default function LandingNavbar() {
           <a
             key={link.label}
             href={link.href}
+            className="nav-hover-link"
             style={{
               color: "#a1aec3",
               fontSize: 13,
               fontWeight: 500,
               textDecoration: "none",
               transition: "color 0.2s",
+              position: "relative",
             }}
-            onMouseEnter={(e) => (e.target.style.color = "#fff")}
-            onMouseLeave={(e) => (e.target.style.color = "#a1aec3")}
           >
             {link.label}
           </a>
         ))}
         <Link
           to="/upload"
+          className="cta-magnetic"
           style={{
             display: "inline-flex",
             alignItems: "center",
             gap: 7,
             padding: "9px 18px",
             borderRadius: 8,
-            background: "#557cff",
+            background: "linear-gradient(135deg, #557cff, #3f63e5)",
             color: "white",
             fontSize: 13,
             fontWeight: 650,
             textDecoration: "none",
-            transition: "background 0.2s",
+            transition: "transform 0.2s, box-shadow 0.2s",
+            boxShadow: "0 2px 12px rgba(85, 124, 255, 0.3)",
           }}
-          onMouseEnter={(e) => (e.target.style.background = "#3f63e5")}
-          onMouseLeave={(e) => (e.target.style.background = "#557cff")}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.boxShadow = "0 4px 20px rgba(85, 124, 255, 0.5)";
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.boxShadow = "0 2px 12px rgba(85, 124, 255, 0.3)";
+          }}
         >
           Launch Workspace
         </Link>
@@ -111,6 +121,7 @@ export default function LandingNavbar() {
           color: "#f5f7fb",
           cursor: "pointer",
         }}
+        aria-label="Toggle navigation menu"
       >
         {mobileOpen ? <X size={24} /> : <Menu size={24} />}
       </button>
@@ -128,7 +139,7 @@ export default function LandingNavbar() {
               left: 0,
               right: 0,
               background: "rgba(8, 13, 24, 0.96)",
-              backdropFilter: "blur(20px)",
+              backdropFilter: "blur(24px)",
               borderBottom: "1px solid rgba(85, 124, 255, 0.15)",
               padding: "20px 40px",
               display: "flex",

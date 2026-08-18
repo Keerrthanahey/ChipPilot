@@ -1,0 +1,26 @@
+{
+  "design": "deep_chain_3stage",
+  "rtl": "rtl_optimized/deep_chain_3stage.v",
+
+  "area": 8579.478400,
+
+  "cells": 761,
+  "combinational_cells": 505,
+  "sequential_cells": 256,
+  "sequential_area": 5124.915200,
+
+  "wns": 0.00,
+  "tns": 0.00,
+
+  "worst_slack": 3.331,
+
+  "timing_met": true,
+
+  "worst_path": {
+    "startpoint": "_1144_ (rising edge-triggered flip-flop clocked by clk)",
+    "endpoint": "_0950_ (rising edge-triggered flip-flop clocked by clk)",
+    "delay": 6.550,
+    "required_time": 9.882,
+    "arrival_time": 6.550
+  }
+}

@@ -23,7 +23,9 @@ def test_benchmark_generation_deep_chain():
     cands = BenchmarkCandidateGenerator().generate(text, "deep_chain_original", 20)
     names = [c.top_module for c in cands]
     assert "deep_chain_pipelined" in names
-    assert all("pipelined" in c.transformation for c in cands)
+    # all generated candidates should be benchmark transformations
+    assert all(c.transformation.startswith("benchmark:") for c in cands)
+    assert len(cands) >= 1
 
 
 def test_benchmark_generation_mac():
@@ -63,7 +65,8 @@ def test_mutation_generation_skips_non_chain():
 def test_facade_dedup_and_total():
     text = _read("deep_chain_original.v")
     cands = CandidateGenerator().generate(text, "deep_chain_original", 20)
-    assert len(cands) == 3
+    # 3 benchmark candidates (pipelined, 3stage, area_opt) + 2 mutations = 5
+    assert len(cands) == 5
     assert len({c.content_hash for c in cands}) == len(cands)
 
 

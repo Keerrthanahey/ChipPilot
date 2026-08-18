@@ -29,3 +29,10 @@ frontend/.env
 # Temporary
 *.tmp
 *.bak
+
+# WSL / EDA artifacts (job work dirs created at runtime)
+backend/jobs/*/work/
+backend/jobs/*/openroad/
+
+# Frontend env
+frontend/.env.local

@@ -1,10 +1,11 @@
-const API_BASE_URL = "/api";
+const API_BASE = import.meta.env.VITE_API_BASE_URL || "/api";
+const SYSTEM_BASE = API_BASE === "/api" ? "/system" : API_BASE.replace("/api", "/system");
 
 export async function uploadRTL(file) {
   const formData = new FormData();
   formData.append("file", file);
 
-  const response = await fetch(`${API_BASE_URL}/upload`, {
+  const response = await fetch(`${API_BASE}/upload`, {
     method: "POST",
     body: formData,
   });
@@ -18,7 +19,7 @@ export async function uploadRTL(file) {
 }
 
 export async function startOptimize(jobId, topModule, maxCandidates) {
-  const response = await fetch(`${API_BASE_URL}/optimize`, {
+  const response = await fetch(`${API_BASE}/optimize`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -37,7 +38,7 @@ export async function startOptimize(jobId, topModule, maxCandidates) {
 }
 
 export async function getJobStatus(jobId) {
-  const response = await fetch(`${API_BASE_URL}/job/${jobId}/status`);
+  const response = await fetch(`${API_BASE}/job/${jobId}/status`);
   if (!response.ok) {
     const error = await response.json().catch(() => ({}));
     throw new Error(error.detail || "Failed to fetch job status");
@@ -46,7 +47,7 @@ export async function getJobStatus(jobId) {
 }
 
 export async function getJobResults(jobId) {
-  const response = await fetch(`${API_BASE_URL}/job/${jobId}/results`);
+  const response = await fetch(`${API_BASE}/job/${jobId}/results`);
   if (!response.ok) {
     const error = await response.json().catch(() => ({}));
     throw new Error(error.detail || "Failed to fetch results");
@@ -55,7 +56,7 @@ export async function getJobResults(jobId) {
 }
 
 export async function getJobCandidates(jobId) {
-  const response = await fetch(`${API_BASE_URL}/job/${jobId}/candidates`);
+  const response = await fetch(`${API_BASE}/job/${jobId}/candidates`);
   if (!response.ok) {
     const error = await response.json().catch(() => ({}));
     throw new Error(error.detail || "Failed to fetch candidates");
@@ -64,7 +65,7 @@ export async function getJobCandidates(jobId) {
 }
 
 export async function getJobPareto(jobId) {
-  const response = await fetch(`${API_BASE_URL}/job/${jobId}/pareto`);
+  const response = await fetch(`${API_BASE}/job/${jobId}/pareto`);
   if (!response.ok) {
     const error = await response.json().catch(() => ({}));
     throw new Error(error.detail || "Failed to fetch Pareto data");
@@ -73,7 +74,7 @@ export async function getJobPareto(jobId) {
 }
 
 export async function getJobReports(jobId) {
-  const response = await fetch(`${API_BASE_URL}/job/${jobId}/reports`);
+  const response = await fetch(`${API_BASE}/job/${jobId}/reports`);
   if (!response.ok) {
     const error = await response.json().catch(() => ({}));
     throw new Error(error.detail || "Failed to fetch reports");
@@ -83,14 +84,14 @@ export async function getJobReports(jobId) {
 
 export async function getJobRawFile(jobId, filePath) {
   const response = await fetch(
-    `${API_BASE_URL}/job/${jobId}/raw?path=${encodeURIComponent(filePath)}`
+    `${API_BASE}/job/${jobId}/raw?path=${encodeURIComponent(filePath)}`
   );
   if (!response.ok) throw new Error("Failed to fetch raw file");
   return await response.text();
 }
 
 export async function downloadOptimizedRTL(jobId) {
-  const response = await fetch(`${API_BASE_URL}/job/${jobId}/optimized-rtl`);
+  const response = await fetch(`${API_BASE}/job/${jobId}/optimized-rtl`);
   if (!response.ok) {
     const error = await response.json().catch(() => ({}));
     throw new Error(error.detail || "Failed to download RTL");
@@ -99,7 +100,7 @@ export async function downloadOptimizedRTL(jobId) {
 }
 
 export async function getSystemStatus() {
-  const response = await fetch("/system/status");
+  const response = await fetch(`${SYSTEM_BASE}/status`);
   if (!response.ok) throw new Error("Failed to fetch system status");
   return await response.json();
 }

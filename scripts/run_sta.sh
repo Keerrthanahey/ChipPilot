@@ -1,4 +1,5 @@
 #!/bin/bash
+set -e
 
 NETLIST="$1"
 TOP="$2"
@@ -6,18 +7,36 @@ STA_SCRIPT="$3"
 REPORT="$4"
 
 if [ -z "$NETLIST" ] || [ -z "$TOP" ] || [ -z "$STA_SCRIPT" ] || [ -z "$REPORT" ]; then
-    echo "Usage:"
-    echo "./scripts/run_sta.sh <netlist> <top> <sta_script> <report>"
+    echo "Usage:" >&2
+    echo "  ./scripts/run_sta.sh <netlist> <top> <sta_script> <report>" >&2
     exit 1
 fi
 
 if [ -z "$LIB" ]; then
-    echo "ERROR: LIB environment variable is not set."
+    echo "ERROR: LIB environment variable is not set." >&2
+    echo "Example:" >&2
+    echo "  export LIB=/path/to/sky130_fd_sc_hd__tt_025C_1v80.lib" >&2
+    exit 1
+fi
+
+if [ ! -f "$NETLIST" ]; then
+    echo "ERROR: Netlist '$NETLIST' not found." >&2
+    exit 1
+fi
+
+if [ ! -f "$STA_SCRIPT" ]; then
+    echo "ERROR: STA script '$STA_SCRIPT' not found." >&2
+    exit 1
+fi
+
+if [ ! -f "$LIB" ]; then
+    echo "ERROR: Liberty file '$LIB' not found." >&2
     exit 1
 fi
 
 export NETLIST="$NETLIST"
 export TOP="$TOP"
+export LIB="$LIB"
 
 echo "========================================"
 echo "Running OpenSTA"
