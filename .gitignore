@@ -30,10 +30,18 @@ frontend/.env
 *.tmp
 *.bak
 tmp_extract/
+.tmp_extract/
 .git_msg
 .git_msg2
 GIT_MSG
 MSG
+
+# Audit docs (generated during development, not part of product)
+AUDIT_REPORT.md
+INTEGRATION_AUDIT.md
+INTEGRATION_PHASE1_COMPLETE.md
+INTEGRATION_STRATEGY.md
+STATUS_REPORT.md
 
 # WSL / EDA artifacts (job work dirs created at runtime)
 backend/jobs/*/work/

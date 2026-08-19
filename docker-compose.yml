@@ -8,13 +8,17 @@ services:
       - "8000:8000"
     volumes:
       - ./backend/app:/app/app
-      - ./backend/technology:/app/technology
-      - ./backend/rtl_optimized:/app/rtl_optimized
-      - ./backend/work:/app/work
+      - ./technology:/app/technology
+      - ./rtl_optimized:/app/rtl_optimized
+      - ./rtl:/app/rtl
+      - ./scripts:/app/scripts
+      - ./reports:/app/reports
+      - ./backend/jobs:/app/jobs
     environment:
       - EXECUTION_MODE=native
-      - OBJECTIVE=min_area
-      - WNS_THRESHOLD=0
+      - OBJECTIVE=minimize_area
+      - LIB_PATH=technology/sky130_fd_sc_hd__tt_025C_1v80.lib
+      - LIB_IS_WSL_PATH=false
     restart: unless-stopped
 
   frontend:
